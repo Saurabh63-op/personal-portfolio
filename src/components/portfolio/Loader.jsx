@@ -8,15 +8,15 @@ export function Loader() {
   useEffect(() => {
     const id = setInterval(() => {
       setPct((p) => {
-        const n = p + Math.random() * 12 + 4;
+        const n = p + Math.random() * 15 + 5;
         if (n >= 100) {
           clearInterval(id);
-          setTimeout(() => setDone(true), 350);
+          setTimeout(() => setDone(true), 650);
           return 100;
         }
         return n;
       });
-    }, 90);
+    }, 85);
     return () => clearInterval(id);
   }, []);
 
@@ -24,32 +24,51 @@ export function Loader() {
     <AnimatePresence>
       {!done && (
         <motion.div
-          exit={{ y: "-100%" }}
-          transition={{ duration: 0.9, ease: [0.83, 0, 0.17, 1] }}
-          className="fixed inset-0 z-[10000] flex flex-col items-center justify-center"
-          style={{ backgroundColor: "var(--background)" }}
+          exit={{ opacity: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }}
+          className="fixed inset-0 z-[10000] flex flex-col items-center justify-center bg-background"
         >
-          <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            className="font-display text-6xl md:text-8xl text-gradient animate-gradient-x"
-          >
-            SAURABH
-          </motion.div>
-          <div className="mt-8 h-px w-64 overflow-hidden" style={{ background: "oklch(0.98 0.01 280 / 10%)" }}>
-            <motion.div
-              className="h-full"
-              style={{
-                width: `${pct}%`,
-                background: "linear-gradient(to right, oklch(0.85 0.18 200), oklch(0.65 0.25 295), oklch(0.74 0.21 340))",
-              }}
-            />
-          </div>
-          <div className="mt-3 font-mono text-xs" style={{ color: "var(--muted-foreground)" }}>
-            {Math.floor(pct)}% — initializing experience
+          {/* Architectural structural lines overlay */}
+          <div className="absolute inset-0 grid-lines-bg opacity-30" />
+          
+          <div className="relative flex flex-col items-center z-10">
+            <div className="overflow-hidden py-2">
+              <motion.h1
+                initial={{ y: 80 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                className="font-display text-4xl sm:text-6xl md:text-7xl font-light tracking-[0.15em] text-foreground text-center"
+              >
+                SAURABH KUMAR
+              </motion.h1>
+            </div>
+            
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 0.5 }}
+              transition={{ delay: 0.3, duration: 0.6 }}
+              className="mt-2 font-mono text-[9px] uppercase tracking-[0.25em] text-muted-foreground text-center"
+            >
+              Creative Developer & designer
+            </motion.p>
+            
+            {/* Minimalist 1px champagne gold progress line */}
+            <div className="mt-12 h-[1px] w-48 bg-white/5 relative">
+              <motion.div
+                className="h-full absolute left-0 top-0"
+                style={{
+                  width: `${pct}%`,
+                  backgroundColor: "var(--accent)",
+                }}
+              />
+            </div>
+            
+            <div className="mt-4 font-mono text-[9px] tracking-[0.2em] text-accent uppercase">
+              {Math.floor(pct)}%
+            </div>
           </div>
         </motion.div>
       )}
     </AnimatePresence>
   );
 }
+

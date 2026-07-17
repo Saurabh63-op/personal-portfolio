@@ -1,24 +1,62 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Syne:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --radius: 0.875rem;
-  --background: oklch(0.13 0.03 280);
-  --foreground: oklch(0.98 0.01 280);
-  --card: oklch(0.18 0.04 280 / 60%);
-  --card-foreground: oklch(0.98 0.01 280);
-  --muted: oklch(0.22 0.04 280);
-  --muted-foreground: oklch(0.75 0.04 280);
-  --border: oklch(0.98 0.01 280 / 10%);
-  --neon-cyan: oklch(0.85 0.18 200);
-  --neon-pink: oklch(0.74 0.21 340);
-  --neon-purple: oklch(0.65 0.25 295);
-  --neon-blue: oklch(0.65 0.22 260);
-  --gradient-hero: linear-gradient(135deg, oklch(0.72 0.22 295) 0%, oklch(0.65 0.22 260) 50%, oklch(0.85 0.18 200) 100%);
-  --gradient-accent: linear-gradient(135deg, oklch(0.74 0.21 340), oklch(0.72 0.22 295));
+  --radius: 0.5rem; /* sharper, more architectural radius */
+  --background: oklch(0.12 0.01 80); /* Midnight Charcoal */
+  --foreground: oklch(0.94 0.01 80); /* Warm Alabaster White */
+  --card: oklch(0.14 0.01 80); /* Darker Slate Clay */
+  --card-foreground: oklch(0.94 0.01 80);
+  --muted: oklch(0.18 0.01 80); /* Muted Slate */
+  --muted-foreground: oklch(0.70 0.02 80); /* Warm Sand */
+  --border: oklch(0.94 0.01 80 / 10%); /* Thin, clean grid borders */
+  --border-focus: oklch(0.84 0.08 85 / 50%); /* Champagne focus */
+  --accent: oklch(0.84 0.08 85); /* Champagne Gold */
+  --accent-secondary: oklch(0.70 0.08 80); /* Muted Bronze */
+  
+  --gradient-hero: linear-gradient(135deg, oklch(0.84 0.08 85) 0%, oklch(0.70 0.08 80) 100%);
+  --gradient-accent: linear-gradient(135deg, oklch(0.70 0.08 80), oklch(0.84 0.08 85));
+}
+
+html.light {
+  --background: oklch(0.97 0.008 85); /* cream paper background */
+  --foreground: oklch(0.15 0.015 80); /* charcoal text */
+  --card: oklch(0.94 0.01 85); /* card background */
+  --card-foreground: oklch(0.15 0.015 80);
+  --muted: oklch(0.92 0.01 85);
+  --muted-foreground: oklch(0.48 0.02 80); /* warm charcoal-sand text */
+  --border: oklch(0.15 0.015 80 / 8%); /* thin ink grid lines */
+  --border-focus: oklch(0.68 0.08 85 / 50%);
+  --accent: oklch(0.68 0.08 85); /* Antique Gold (adjusted for contrast) */
+  --accent-secondary: oklch(0.55 0.08 80); /* Deep Bronze */
+  
+  --gradient-hero: linear-gradient(135deg, oklch(0.68 0.08 85) 0%, oklch(0.55 0.08 80) 100%);
+  --gradient-accent: linear-gradient(135deg, oklch(0.55 0.08 80), oklch(0.68 0.08 85));
+}
+
+html.light .glass {
+  background: oklch(0.97 0.008 85 / 80%);
+  border: 1px solid oklch(0.15 0.015 80 / 6%);
+}
+
+html.light .glass-card {
+  background: oklch(0.97 0.008 85 / 30%);
+  border: 1px solid oklch(0.15 0.015 80 / 5%);
+}
+
+html.light .glass-card:hover {
+  background: oklch(0.97 0.008 85 / 65%);
+  border-color: oklch(0.68 0.08 85 / 25%);
+}
+
+html.light .grid-lines-bg {
+  background-image: 
+    linear-gradient(to right, oklch(0.15 0.015 80 / 3.5%) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.15 0.015 80 / 3.5%) 1px, transparent 1px);
+  mask-image: radial-gradient(circle at center, black 40%, transparent 95%);
 }
 
 * {
@@ -29,19 +67,36 @@
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   overflow-x: hidden;
   margin: 0;
+  -webkit-font-smoothing: antialiased;
 }
 
-.font-display { font-family: 'Syne', sans-serif; letter-spacing: -0.02em; }
-.font-mono { font-family: 'JetBrains Mono', monospace; }
+.font-display { 
+  font-family: 'Cormorant Garamond', Georgia, serif; 
+  letter-spacing: -0.01em; 
+}
+.font-mono { 
+  font-family: 'JetBrains Mono', monospace; 
+}
 
 .glass {
-  background: oklch(0.2 0.04 280 / 40%);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid oklch(0.98 0.01 280 / 12%);
+  background: oklch(0.14 0.01 80 / 75%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid oklch(0.94 0.01 80 / 8%);
+}
+
+.glass-card {
+  background: oklch(0.14 0.01 80 / 40%);
+  border: 1px solid oklch(0.94 0.01 80 / 6%);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  background: oklch(0.14 0.01 80 / 70%);
+  border-color: oklch(0.84 0.08 85 / 30%);
 }
 
 .text-gradient {
@@ -58,25 +113,41 @@ body {
   color: transparent;
 }
 
-.glow-cyan { box-shadow: 0 0 30px oklch(0.85 0.18 200 / 55%); }
-.glow-pink { box-shadow: 0 0 30px oklch(0.74 0.21 340 / 55%); }
-.glow-purple { box-shadow: 0 0 30px oklch(0.72 0.22 295 / 55%); }
+.glow-cyan, .glow-pink, .glow-purple, .glow-gold { 
+  box-shadow: 0 0 40px oklch(0.84 0.08 85 / 15%); 
+}
 
 .noise-bg::before {
   content: '';
-  position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.04;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  position: fixed; 
+  inset: 0; 
+  pointer-events: none; 
+  z-index: 1; 
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Thin architectural gridline grid overlay background styling */
+.grid-lines-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: 
+    linear-gradient(to right, oklch(0.94 0.01 80 / 4%) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.94 0.01 80 / 4%) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 95%);
 }
 
 /* Colors as CSS vars for use in inline styles */
 .bg-background { background-color: var(--background); }
 .bg-foreground { color: var(--foreground); }
-.text-neon-cyan { color: var(--neon-cyan); }
-.text-neon-pink { color: var(--neon-pink); }
-.text-neon-purple { color: var(--neon-purple); }
+.text-neon-cyan { color: var(--accent); }
+.text-neon-pink { color: var(--accent-secondary); }
+.text-neon-purple { color: var(--accent); }
 .text-muted-foreground { color: var(--muted-foreground); }
-.border-neon-cyan { border-color: var(--neon-cyan); }
-.border-neon-pink { border-color: var(--neon-pink); }
+.border-neon-cyan { border-color: var(--accent); }
+.border-neon-pink { border-color: var(--accent-secondary); }
 
 .animate-gradient-x {
   background-size: 200% 200%;
@@ -89,32 +160,28 @@ body {
 }
 @keyframes float-y {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-20px); }
+  50% { transform: translateY(-10px); }
 }
 @keyframes glow-pulse {
-  0%, 100% { opacity: 0.5; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.05); }
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
 }
 @keyframes marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
-@keyframes blink {
-  0%, 50% { opacity: 1; }
-  51%, 100% { opacity: 0; }
-}
 
 .animate-float { animation: float-y 6s ease-in-out infinite; }
-.animate-glow-pulse { animation: glow-pulse 3s ease-in-out infinite; }
-.animate-marquee { animation: marquee 30s linear infinite; }
-.animate-blink { animation: blink 1s step-end infinite; }
+.animate-glow-pulse { animation: glow-pulse 4s ease-in-out infinite; }
+.animate-marquee { animation: marquee 45s linear infinite; }
 
-::selection { background: oklch(0.72 0.22 295 / 40%); color: white; }
+::selection { background: oklch(0.84 0.08 85 / 25%); color: var(--foreground); }
 
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: oklch(0.13 0.03 280); }
-::-webkit-scrollbar-thumb { background: var(--gradient-accent); border-radius: 4px; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--background); }
+::-webkit-scrollbar-thumb { background: var(--accent-secondary); border-radius: 3px; }
 
 html { scroll-behavior: smooth; }
 
 a, button, [role="button"] { cursor: pointer; }
+

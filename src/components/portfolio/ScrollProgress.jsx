@@ -7,9 +7,10 @@ export function ScrollProgress() {
     <motion.div
       style={{
         scaleX: x,
-        background: "linear-gradient(to right, oklch(0.85 0.18 200), oklch(0.65 0.25 295), oklch(0.74 0.21 340))",
+        backgroundColor: "var(--accent)",
       }}
-      className="fixed left-0 top-0 z-[9997] h-[2px] w-full origin-left"
+      className="fixed left-0 top-0 z-[9997] h-[1.5px] w-full origin-left"
     />
   );
 }
+

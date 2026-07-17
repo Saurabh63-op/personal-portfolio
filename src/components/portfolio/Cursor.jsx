@@ -4,10 +4,10 @@ import { motion, useMotionValue, useSpring } from "motion/react";
 export function Cursor() {
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
-  const sx = useSpring(x, { stiffness: 500, damping: 40 });
-  const sy = useSpring(y, { stiffness: 500, damping: 40 });
-  const rx = useSpring(x, { stiffness: 120, damping: 20 });
-  const ry = useSpring(y, { stiffness: 120, damping: 20 });
+  const sx = useSpring(x, { stiffness: 600, damping: 40 });
+  const sy = useSpring(y, { stiffness: 600, damping: 40 });
+  const rx = useSpring(x, { stiffness: 150, damping: 25 });
+  const ry = useSpring(y, { stiffness: 150, damping: 25 });
   const [hover, setHover] = useState(false);
 
   useEffect(() => {
@@ -34,8 +34,10 @@ export function Cursor() {
         className="pointer-events-none fixed left-0 top-0 z-[9999] hidden md:block"
       >
         <div
-          className={`-translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-200 ${hover ? "h-4 w-4" : "h-2 w-2"}`}
-          style={{ background: "var(--neon-cyan)" }}
+          className={`-translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-300 ${
+            hover ? "h-0 w-0 opacity-0" : "h-1.5 w-1.5 opacity-100"
+          }`}
+          style={{ backgroundColor: "var(--accent)" }}
         />
       </motion.div>
       <motion.div
@@ -43,13 +45,17 @@ export function Cursor() {
         className="pointer-events-none fixed left-0 top-0 z-[9998] hidden md:block"
       >
         <div
-          className={`-translate-x-1/2 -translate-y-1/2 rounded-full border transition-all duration-300 ${hover ? "h-14 w-14" : "h-8 w-8"}`}
+          className={`-translate-x-1/2 -translate-y-1/2 rounded-full border transition-all duration-500 ease-[0.16,1,0.3,1] ${
+            hover ? "h-14 w-14" : "h-7 w-7"
+          }`}
           style={{
-            borderColor: "oklch(0.74 0.21 340 / 60%)",
-            background: hover ? "oklch(0.74 0.21 340 / 10%)" : "transparent",
+            borderColor: hover ? "var(--accent)" : "rgba(255, 255, 255, 0.15)",
+            borderWidth: "1px",
+            backgroundColor: hover ? "rgba(229, 208, 179, 0.04)" : "transparent",
           }}
         />
       </motion.div>
     </>
   );
 }
+

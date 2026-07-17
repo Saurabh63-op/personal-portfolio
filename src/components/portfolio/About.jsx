@@ -21,30 +21,30 @@ function Counter({ to, suffix = "" }) {
     return () => cancelAnimationFrame(raf);
   }, [inView, to]);
   return (
-    <div ref={ref} className="font-display text-5xl font-bold text-gradient md:text-6xl">
+    <div ref={ref} className="font-display text-4xl font-light text-foreground md:text-5xl">
       {n}{suffix}
     </div>
   );
 }
 
 const stats = [
-  { icon: Briefcase, label: "Years Crafting", to: 5, suffix: "+" },
-  { icon: Rocket, label: "Projects Shipped", to: 48 },
-  { icon: Code2, label: "Components Built", to: 320 },
-  { icon: Coffee, label: "Coffees Brewed", to: 999, suffix: "+" },
+  { icon: Briefcase, label: "Years Experience", to: 3, suffix: "+" },
+  { icon: Rocket, label: "Projects Shipped", to: 24, suffix: "+" },
+  { icon: Code2, label: "Core Repositories", to: 12 },
+  { icon: Coffee, label: "Cups of Coffee", to: 150, suffix: "+" },
 ];
 
 const timeline = [
-  { year: "2026", title: "Frontend Developer", company: "", desc: "Leading motion systems and design engineering for premium client work." },
-  { year: "2025", title: "Frontend Engineer", company: "", desc: "Shipped 12+ React applications focused on cinematic UX and performance." },
-  { year: "2022", title: "UI Developer", company: "Freelance", desc: "Crafted bespoke marketing sites for SaaS and creative studios." },
-  { year: "2021", title: "Started the journey", company: "Self-taught", desc: "Fell in love with the intersection of code, motion and design." },
+  { year: "2026", title: "Frontend Developer", company: "Freelance / Studio", desc: "Leading motion systems and design engineering for premium client web work." },
+  { year: "2025", title: "Frontend Engineer", company: "SaaS Projects", desc: "Shipped 12+ React applications focused on cinematic UX and structural performance." },
+  { year: "2022", title: "UI Developer", company: "Freelance", desc: "Crafted bespoke marketing sites for SaaS and creative businesses." },
+  { year: "2021", title: "Started the journey", company: "Self-taught", desc: "Fell in love with the intersection of code, motion, and design." },
 ];
 
 export function About() {
   return (
     <section id="about" className="relative z-10 mx-auto max-w-7xl px-6 py-32">
-      <SectionHeading index="01" subtitle="About" title={<>A developer who <span className="text-gradient-accent">designs in motion.</span></>} />
+      <SectionHeading index="01" subtitle="About" title={<>A developer who <span className="text-gradient-accent italic">designs in motion.</span></>} />
 
       <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
         <motion.div
@@ -52,34 +52,34 @@ export function About() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8 }}
-          className="glass relative overflow-hidden rounded-3xl p-8 md:p-12"
+          className="glass-card relative overflow-hidden rounded-2xl p-8 md:p-12"
         >
           <div
             className="absolute -right-20 -top-20 h-60 w-60 rounded-full blur-3xl"
-            style={{ background: "oklch(0.65 0.25 295 / 20%)" }}
+            style={{ background: "oklch(0.84 0.08 85 / 4%)" }}
           />
           <div className="relative">
-            <p className="font-mono text-xs uppercase tracking-widest" style={{ color: "var(--neon-cyan)" }}>// the_story</p>
-            <p className="mt-6 text-lg leading-relaxed md:text-xl" style={{ color: "oklch(0.98 0.01 280 / 90%)" }}>
-              I'm <span className="text-gradient font-semibold">Saurabh</span>, a frontend developer obsessed with the small details that make interfaces feel alive — the easing curve on a hover, the rhythm of a reveal, the weight of a button under your cursor.
+            <p className="font-mono text-[9px] uppercase tracking-widest" style={{ color: "var(--accent)" }}>// the_story</p>
+            <p className="mt-6 font-display text-2xl font-light leading-relaxed md:text-3xl" style={{ color: "var(--foreground)" }}>
+              I'm <span className="text-gradient font-normal">Saurabh</span>, a frontend developer obsessed with the small details that make interfaces feel alive — the easing curve on a hover, the rhythm of a reveal, the weight of a button.
             </p>
-            <p className="mt-5 leading-relaxed" style={{ color: "var(--muted-foreground)" }}>
-              I work at the intersection of <span style={{ color: "var(--neon-cyan)" }}>React</span>,{" "}
-              <span style={{ color: "var(--neon-pink)" }}>motion design</span>, and{" "}
-              <span style={{ color: "var(--foreground)" }}>brand</span>, building sites that don't just inform — they perform.
+            <p className="mt-5 leading-relaxed text-sm" style={{ color: "var(--muted-foreground)" }}>
+              I work at the intersection of <span style={{ color: "var(--accent)" }}>React</span>,{" "}
+              <span style={{ color: "var(--accent-secondary)" }}>motion design</span>, and{" "}
+              <span className="text-foreground">brand</span>, building sites that don't just inform — they perform.
             </p>
 
             <div className="mt-10 space-y-5">
               {[
-                { label: "Frontend Engineering", v: 96 },
-                { label: "PHP & MySQL", v: 72 },
-                { label: "PHP Laravel , Backend", v: 68 },
+                { label: "Frontend Engineering (React & Tailwind)", v: 96 },
+                { label: "PHP & Laravel Development", v: 88 },
+                { label: "MySQL & Database Optimization", v: 75 },
               ].map((s, i) => (
                 <div key={s.label}>
-                  <div className="mb-2 flex justify-between font-mono text-xs uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
+                  <div className="mb-2 flex justify-between font-mono text-[9px] uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
                     <span>{s.label}</span><span>{s.v}%</span>
                   </div>
-                  <div className="h-1.5 overflow-hidden rounded-full" style={{ background: "rgba(255,255,255,0.05)" }}>
+                  <div className="h-[2px] overflow-hidden rounded-full" style={{ background: "rgba(255,255,255,0.05)" }}>
                     <motion.div
                       initial={{ width: 0 }}
                       whileInView={{ width: `${s.v}%` }}
@@ -87,8 +87,7 @@ export function About() {
                       transition={{ duration: 1.4, delay: i * 0.15, ease: "easeOut" }}
                       className="h-full rounded-full"
                       style={{
-                        background: "linear-gradient(to right, var(--neon-cyan), var(--neon-purple), var(--neon-pink))",
-                        boxShadow: "0 0 12px oklch(0.74 0.21 340 / 70%)",
+                        background: "var(--accent)",
                       }}
                     />
                   </div>
@@ -96,7 +95,7 @@ export function About() {
               ))}
             </div>
 
-            <div className="mt-10 grid grid-cols-2 gap-4">
+            <div className="mt-12 grid grid-cols-2 gap-4">
               {stats.map((s, i) => (
                 <motion.div
                   key={s.label}
@@ -104,12 +103,12 @@ export function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="rounded-2xl border p-5"
-                  style={{ borderColor: "rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.02)" }}
+                  className="rounded-xl border p-5 transition-all duration-300 hover:border-accent/20"
+                  style={{ borderColor: "var(--border)", background: "var(--card)" }}
                 >
-                  <s.icon className="mb-3 h-5 w-5" style={{ color: "var(--neon-cyan)" }} />
+                  <s.icon className="mb-3 h-4 w-4" style={{ color: "var(--accent-secondary)" }} />
                   <Counter to={s.to} suffix={s.suffix} />
-                  <div className="mt-1 font-mono text-[10px] uppercase tracking-widest" style={{ color: "var(--muted-foreground)" }}>
+                  <div className="mt-2 font-mono text-[9px] uppercase tracking-widest" style={{ color: "var(--muted-foreground)" }}>
                     {s.label}
                   </div>
                 </motion.div>
@@ -120,13 +119,13 @@ export function About() {
 
         <div className="relative">
           <div
-            className="absolute bottom-0 left-6 top-0 w-px"
-            style={{ background: "linear-gradient(to bottom, var(--neon-cyan), var(--neon-purple), transparent)" }}
+            className="absolute bottom-0 left-6 top-0 w-[1px]"
+            style={{ background: "linear-gradient(to bottom, var(--accent), var(--border) 60%, transparent)" }}
           />
-          <p className="mb-8 font-mono text-xs uppercase tracking-widest" style={{ color: "var(--neon-pink)" }}>
+          <p className="mb-8 font-mono text-[9px] uppercase tracking-widest pl-16" style={{ color: "var(--accent-secondary)" }}>
             // the_timeline
           </p>
-          <div className="space-y-8">
+          <div className="space-y-10">
             {timeline.map((t, i) => (
               <motion.div
                 key={i}
@@ -137,16 +136,14 @@ export function About() {
                 className="relative pl-16"
               >
                 <span
-                  className="absolute left-3 top-2 h-6 w-6 rounded-full border-2"
+                  className="absolute left-4.5 top-1.5 h-3.5 w-3.5 rounded-full border border-accent bg-background"
                   style={{
-                    borderColor: "var(--neon-cyan)",
-                    background: "var(--background)",
-                    boxShadow: "0 0 15px oklch(0.85 0.18 200 / 70%)",
+                    transform: "translateX(-50%)",
                   }}
                 />
-                <div className="font-mono text-xs" style={{ color: "var(--neon-cyan)" }}>{t.year}</div>
-                <h3 className="mt-1 font-display text-2xl font-semibold">{t.title}</h3>
-                <div className="mt-1 text-sm" style={{ color: "var(--neon-pink)" }}>{t.company}</div>
+                <div className="font-mono text-[10px] tracking-wider" style={{ color: "var(--accent)" }}>{t.year}</div>
+                <h3 className="mt-1 font-display text-xl font-normal text-foreground">{t.title}</h3>
+                <div className="mt-0.5 font-mono text-[10px] uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>{t.company}</div>
                 <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--muted-foreground)" }}>{t.desc}</p>
               </motion.div>
             ))}
@@ -156,3 +153,4 @@ export function About() {
     </section>
   );
 }
+

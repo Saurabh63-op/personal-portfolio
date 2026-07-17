@@ -1,4 +1,5 @@
 
+import { useEffect } from "react";
 import { Particles } from "./components/portfolio/Particles";
 import { Loader } from "./components/portfolio/Loader";
 import { ScrollProgress } from "./components/portfolio/ScrollProgress";
@@ -13,6 +14,16 @@ import { Contact } from "./components/portfolio/Contact";
 import { Footer } from "./components/portfolio/Footer";
 
 export default function App() {
+  useEffect(() => {
+    const saved = localStorage.getItem("theme");
+    const sysPref = window.matchMedia("(prefers-color-scheme: light)").matches;
+    if (saved === "light" || (!saved && sysPref)) {
+      document.documentElement.classList.add("light");
+    } else {
+      document.documentElement.classList.remove("light");
+    }
+  }, []);
+
   return (
     <main className="noise-bg relative min-h-screen overflow-hidden" style={{ backgroundColor: "var(--background)", color: "var(--foreground)" }}>
       <Loader />

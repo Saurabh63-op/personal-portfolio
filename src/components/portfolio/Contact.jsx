@@ -16,10 +16,10 @@ function Field({ label, type = "text", textarea, value, onChange }) {
           onChange={(e) => onChange(e.target.value)}
           onFocus={() => setFocus(true)}
           onBlur={() => setFocus(false)}
-          className="peer w-full resize-none rounded-2xl border px-5 pb-3 pt-7 outline-none transition-all"
+          className="peer w-full resize-none rounded-lg border px-5 pb-3 pt-7 outline-none transition-all duration-300"
           style={{
-            borderColor: "rgba(255,255,255,0.1)",
-            background: "rgba(255,255,255,0.02)",
+            borderColor: focus ? "var(--accent)" : "rgba(255,255,255,0.06)",
+            background: "rgba(255,255,255,0.01)",
             color: "var(--foreground)",
           }}
         />
@@ -30,20 +30,20 @@ function Field({ label, type = "text", textarea, value, onChange }) {
           onChange={(e) => onChange(e.target.value)}
           onFocus={() => setFocus(true)}
           onBlur={() => setFocus(false)}
-          className="peer w-full rounded-full border px-5 pb-3 pt-6 outline-none transition-all"
+          className="peer w-full rounded-lg border px-5 pb-3 pt-6 outline-none transition-all duration-300"
           style={{
-            borderColor: "rgba(255,255,255,0.1)",
-            background: "rgba(255,255,255,0.02)",
+            borderColor: focus ? "var(--accent)" : "rgba(255,255,255,0.06)",
+            background: "rgba(255,255,255,0.01)",
             color: "var(--foreground)",
           }}
         />
       )}
       <label
-        className="pointer-events-none absolute left-5 font-mono uppercase tracking-widest transition-all"
+        className="pointer-events-none absolute left-5 font-mono uppercase tracking-[0.15em] transition-all duration-300"
         style={{
-          top: active ? "0.5rem" : "1rem",
-          fontSize: active ? "0.625rem" : "0.75rem",
-          color: active ? "var(--neon-cyan)" : "var(--muted-foreground)",
+          top: active ? "0.4rem" : "1.05rem",
+          fontSize: active ? "0.55rem" : "0.7rem",
+          color: active ? "var(--accent)" : "var(--muted-foreground)",
         }}
       >
         {label}
@@ -66,23 +66,21 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative z-10 mx-auto max-w-7xl px-6 py-32">
-      <SectionHeading index="06" subtitle="Contact" title={<>Let&apos;s build something <span className="text-gradient">unforgettable.</span></>} />
+      <SectionHeading index="06" subtitle="Contact" title={<>Let&apos;s build something <span className="text-gradient italic">unforgettable.</span></>} />
 
-      <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr]">
+      <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
         <div>
-          <p className="text-xl leading-relaxed" style={{ color: "var(--muted-foreground)" }}>
+          <p className="text-lg font-light leading-relaxed text-muted-foreground">
             Have a project in mind or just want to say hi? My inbox is always open — I usually reply within 24 hours.
           </p>
 
-          <a href="mailto:hello@nova.dev" className="mt-10 flex items-center gap-3 font-display text-2xl md:text-3xl">
-            <Mail className="h-6 w-6" style={{ color: "var(--neon-cyan)" }} />
-            <span style={{ background: "linear-gradient(to right, var(--foreground), var(--neon-cyan))", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>
-              saurabhk40324@gmail.com
-            </span>
+          <a href="mailto:saurabhk40324@gmail.com" className="mt-12 inline-flex items-center gap-3 font-display text-2xl md:text-3xl text-foreground hover:text-accent transition-colors duration-300">
+            <Mail className="h-5 w-5 text-accent" />
+            <span>saurabhk40324@gmail.com</span>
           </a>
 
-          <div className="mt-10">
-            <div className="font-mono text-xs uppercase tracking-widest" style={{ color: "var(--muted-foreground)" }}>// find_me_on</div>
+          <div className="mt-12">
+            <div className="font-mono text-[9px] uppercase tracking-widest" style={{ color: "var(--muted-foreground)" }}>// find_me_on</div>
             <div className="mt-4 flex gap-3">
               {[
                 { Icon: Github, href: "https://github.com/Saurabh63-op" },
@@ -94,8 +92,16 @@ export function Contact() {
                   href={href}
                   target={href !== "#" ? "_blank" : undefined}
                   rel={href !== "#" ? "noopener noreferrer" : undefined}
-                  className="group grid h-12 w-12 place-items-center rounded-2xl border transition-all hover:-translate-y-1"
-                  style={{ borderColor: "rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.02)", color: "var(--muted-foreground)" }}
+                  className="group grid h-10 w-10 place-items-center rounded-lg border transition-all duration-300"
+                  style={{ borderColor: "rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.01)", color: "var(--muted-foreground)" }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = "var(--accent)";
+                    e.currentTarget.style.color = "var(--accent)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)";
+                    e.currentTarget.style.color = "var(--muted-foreground)";
+                  }}
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -109,7 +115,7 @@ export function Contact() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="glass space-y-4 rounded-3xl p-8 md:p-10"
+          className="glass-card space-y-4 rounded-xl p-8 md:p-10 border border-white/5 bg-white/[0.01]"
         >
           <Field label="Your name" value={name} onChange={setName} />
           <Field label="Email address" type="email" value={email} onChange={setEmail} />
@@ -117,23 +123,23 @@ export function Contact() {
 
           <MagneticButton
             onClick={submit}
-            className={`group relative mt-2 w-full overflow-hidden rounded-full px-8 py-4 font-semibold text-white transition-all ${sent ? "" : ""}`}
+            className="group relative mt-4 w-full overflow-hidden rounded-full py-4 font-mono text-[10px] uppercase tracking-widest font-semibold transition-all duration-300"
             style={sent
-              ? { background: "#10b981", boxShadow: "0 0 40px rgba(16,185,129,0.5)" }
-              : { background: "linear-gradient(to right, var(--neon-purple), var(--neon-pink))", boxShadow: "0 0 40px oklch(0.74 0.21 340 / 40%)" }
+              ? { background: "#10b981", color: "#ffffff" }
+              : { background: "var(--accent)", color: "var(--background)" }
             }
           >
-            <span className="relative z-10 flex items-center gap-2">
+            <span className="relative z-10 flex items-center justify-center gap-2">
               {sent ? (
                 <><Check className="h-4 w-4" /> Message Sent</>
               ) : (
-                <>Send Message <Send className="h-4 w-4 transition-transform group-hover:translate-x-1" /></>
+                <>Send Message <Send className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" /></>
               )}
             </span>
-            <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
           </MagneticButton>
         </motion.form>
       </div>
     </section>
   );
 }
+

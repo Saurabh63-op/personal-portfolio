@@ -32,50 +32,48 @@ const services = [
 export function Services() {
   return (
     <section id="services" className="relative z-10 mx-auto max-w-7xl px-6 py-32">
-      <SectionHeading index="04" subtitle="Services" title={<>What I <span className="text-gradient-accent">deliver.</span></>} />
+      <SectionHeading index="04" subtitle="Services" title={<>What I <span className="text-gradient-accent italic">deliver.</span></>} />
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid border border-white/5 divide-y md:divide-y-0 md:grid-cols-2 lg:grid-cols-4 divide-white/5" style={{ background: "rgba(255,255,255,0.01)" }}>
         {services.map((s, i) => (
           <motion.div
             key={s.title}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: i * 0.1 }}
-            className="group relative overflow-hidden rounded-3xl border p-8 backdrop-blur transition-all duration-500 hover:-translate-y-1 md:p-10"
-            style={{ borderColor: "rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.03)" }}
+            transition={{ delay: i * 0.08, duration: 0.6 }}
+            className="group relative flex flex-col justify-between p-8 transition-colors duration-300 hover:bg-white/[0.02]"
           >
-            <div
-              className="absolute -right-20 -top-20 h-60 w-60 rounded-full blur-3xl transition-all duration-700"
-              style={{ background: "oklch(0.74 0.21 340 / 0%)" }}
-            />
-            <div className="absolute right-6 top-6 font-display text-7xl font-black" style={{ color: "rgba(255,255,255,0.04)" }}>
-              0{i + 1}
-            </div>
-            <div className="relative">
-              <div
-                className="grid h-14 w-14 place-items-center rounded-2xl border transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110"
-                style={{
-                  borderColor: "rgba(255,255,255,0.1)",
-                  background: "linear-gradient(135deg, oklch(0.65 0.25 295 / 30%), oklch(0.74 0.21 340 / 30%))",
-                  color: "var(--neon-cyan)",
-                }}
-              >
-                <s.icon className="h-6 w-6" />
+            <div>
+              {/* Header: Service Index & Icon */}
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[9px] text-muted-foreground">[ 0{i + 1} ]</span>
+                <s.icon className="h-4 w-4 text-muted-foreground group-hover:text-accent transition-colors duration-300" />
               </div>
-              <h3 className="mt-6 font-display text-3xl font-semibold">{s.title}</h3>
-              <p className="mt-3 leading-relaxed" style={{ color: "var(--muted-foreground)" }}>{s.desc}</p>
-              <ul className="mt-6 space-y-2">
-                {s.items.map((it) => (
-                  <li key={it} className="flex items-center gap-3 font-mono text-xs uppercase tracking-wider" style={{ color: "oklch(0.98 0.01 280 / 70%)" }}>
-                    <span className="h-1 w-1 rounded-full glow-cyan" style={{ background: "var(--neon-cyan)" }} /> {it}
-                  </li>
-                ))}
-              </ul>
+
+              {/* Title */}
+              <h3 className="mt-8 font-display text-2xl font-light text-foreground group-hover:text-accent transition-colors duration-300">
+                {s.title}
+              </h3>
+
+              {/* Description */}
+              <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+                {s.desc}
+              </p>
             </div>
+
+            {/* Capability items */}
+            <ul className="mt-8 space-y-2 border-t pt-6" style={{ borderColor: "rgba(255,255,255,0.06)" }}>
+              {s.items.map((it) => (
+                <li key={it} className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-wider text-muted-foreground/80">
+                  <span className="h-[1px] w-2 bg-accent/60" /> {it}
+                </li>
+              ))}
+            </ul>
           </motion.div>
         ))}
       </div>
     </section>
   );
 }
+

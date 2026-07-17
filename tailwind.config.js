@@ -4,18 +4,20 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: "oklch(0.13 0.03 280)",
-        foreground: "oklch(0.98 0.01 280)",
-        card: "oklch(0.18 0.04 280 / 60%)",
-        "muted-foreground": "oklch(0.75 0.04 280)",
-        "neon-cyan": "oklch(0.85 0.18 200)",
-        "neon-pink": "oklch(0.74 0.21 340)",
-        "neon-purple": "oklch(0.65 0.25 295)",
+        background: "var(--background)",
+        foreground: "var(--foreground)",
+        card: "var(--card)",
+        "card-foreground": "var(--card-foreground)",
+        muted: "var(--muted)",
+        "muted-foreground": "var(--muted-foreground)",
+        border: "var(--border)",
+        accent: "var(--accent)",
+        "accent-secondary": "var(--accent-secondary)",
       },
       fontFamily: {
-        display: ["Syne", "sans-serif"],
+        display: ["Cormorant Garamond", "Georgia", "serif"],
         mono: ["JetBrains Mono", "monospace"],
-        sans: ["Space Grotesk", "system-ui", "sans-serif"],
+        sans: ["Plus Jakarta Sans", "system-ui", "sans-serif"],
       },
       keyframes: {
         "float-y": {
