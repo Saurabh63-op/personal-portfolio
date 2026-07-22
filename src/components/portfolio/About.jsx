@@ -136,7 +136,7 @@ export function About() {
                 className="relative pl-16"
               >
                 <span
-                  className="absolute left-4.5 top-1.5 h-3.5 w-3.5 rounded-full border border-accent bg-background"
+                  className="absolute left-6 top-1.5 h-3.5 w-3.5 rounded-full border border-accent bg-background"
                   style={{
                     transform: "translateX(-50%)",
                   }}
