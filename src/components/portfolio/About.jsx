@@ -3,11 +3,12 @@ import { useEffect, useRef, useState } from "react";
 import { SectionHeading } from "./SectionHeading";
 import { Briefcase, Code2, Coffee, Rocket } from "lucide-react";
 
-function Counter({ to, suffix = "" }) {
+function Counter({ to, suffix = "", value }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true });
   const [n, setN] = useState(0);
   useEffect(() => {
+    if (typeof to !== "number") return;
     if (!inView) return;
     const start = performance.now();
     const dur = 1600;
@@ -21,16 +22,16 @@ function Counter({ to, suffix = "" }) {
     return () => cancelAnimationFrame(raf);
   }, [inView, to]);
   return (
-    <div ref={ref} className="font-display text-4xl font-light text-foreground md:text-5xl">
-      {n}{suffix}
+    <div ref={ref} className="font-display text-3xl font-light text-foreground sm:text-4xl md:text-5xl">
+      {value !== undefined ? value : `${n}${suffix}`}
     </div>
   );
 }
 
 const stats = [
-  { icon: Briefcase, label: "Years Experience", to: 3, suffix: "+" },
-  { icon: Rocket, label: "Projects Shipped", to: 24, suffix: "+" },
-  { icon: Code2, label: "Core Repositories", to: 12 },
+  { icon: Briefcase, label: "Experience", value: "Fresher" },
+  { icon: Rocket, label: "Projects Shipped", to: 3, suffix: "+" },
+  { icon: Code2, label: "Core Repositories", to: 4 },
   { icon: Coffee, label: "Cups of Coffee", to: 150, suffix: "+" },
 ];
 
@@ -107,7 +108,7 @@ export function About() {
                   style={{ borderColor: "var(--border)", background: "var(--card)" }}
                 >
                   <s.icon className="mb-3 h-4 w-4" style={{ color: "var(--accent-secondary)" }} />
-                  <Counter to={s.to} suffix={s.suffix} />
+                  <Counter to={s.to} suffix={s.suffix} value={s.value} />
                   <div className="mt-2 font-mono text-[9px] uppercase tracking-widest" style={{ color: "var(--muted-foreground)" }}>
                     {s.label}
                   </div>
