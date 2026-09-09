@@ -47,7 +47,7 @@ export function Services() {
             <div>
               {/* Header: Service Index & Icon */}
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[9px] text-muted-foreground">[ 0{i + 1} ]</span>
+                <span className="font-mono text-xs text-muted-foreground">[ 0{i + 1} ]</span>
                 <s.icon className="h-4 w-4 text-muted-foreground group-hover:text-accent transition-colors duration-300" />
               </div>
 
@@ -57,7 +57,7 @@ export function Services() {
               </h3>
 
               {/* Description */}
-              <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                 {s.desc}
               </p>
             </div>
@@ -65,7 +65,7 @@ export function Services() {
             {/* Capability items */}
             <ul className="mt-8 space-y-2 border-t pt-6" style={{ borderColor: "rgba(255,255,255,0.06)" }}>
               {s.items.map((it) => (
-                <li key={it} className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-wider text-muted-foreground/80">
+                <li key={it} className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground/90">
                   <span className="h-[1px] w-2 bg-accent/60" /> {it}
                 </li>
               ))}

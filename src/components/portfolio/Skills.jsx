@@ -47,10 +47,10 @@ function SkillCard({ s, i }) {
           <div className="font-mono text-xs font-semibold px-2.5 py-1 rounded border border-border bg-muted" style={{ color: "var(--accent)" }}>
             {s.code}
           </div>
-          <span className="font-mono text-[10px]" style={{ color: "var(--muted-foreground)" }}>{s.level}%</span>
+          <span className="font-mono text-xs" style={{ color: "var(--muted-foreground)" }}>{s.level}%</span>
         </div>
         
-        <h3 className="font-sans text-sm font-medium tracking-tight text-foreground">{s.name}</h3>
+        <h3 className="font-sans text-base font-medium tracking-tight text-foreground">{s.name}</h3>
         
         <div className="mt-4 h-[2px] overflow-hidden rounded-full bg-muted">
           <motion.div

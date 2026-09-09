@@ -7,7 +7,7 @@ export function SectionHeading({ index, title, subtitle, children }) {
         initial={{ opacity: 0, y: 15 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
-        className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.25em]"
+        className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.25em]"
         style={{ color: "var(--accent)" }}
       >
         <span>[{index}]</span>

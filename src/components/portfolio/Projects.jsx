@@ -60,7 +60,7 @@ export function Projects() {
               />
 
               {/* Serif Project Index Overlay */}
-              <div className="absolute left-6 top-6 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+              <div className="absolute left-6 top-6 font-mono text-xs uppercase tracking-wider text-muted-foreground">
                 [ project // 0{i + 1} ]
               </div>
 
@@ -73,16 +73,16 @@ export function Projects() {
 
               {/* Elegant floating link card reveal */}
               <div className="absolute inset-0 flex items-end justify-between p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100 bg-background/90 backdrop-blur-[4px]">
-                <div className="font-mono text-[9px] uppercase tracking-wider text-accent">// explore_project</div>
+                <div className="font-mono text-xs uppercase tracking-wider text-accent">// explore_project</div>
                 <div className="flex gap-2">
                   {p.live && p.live !== "#" && (
                     <a
                       href={p.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-1 px-4 py-1.5 text-[9px] font-mono uppercase tracking-wider rounded border border-accent bg-accent text-background transition hover:bg-transparent hover:text-accent"
+                      className="flex items-center gap-1 px-4 py-1.5 text-xs font-mono uppercase tracking-wider rounded border border-accent bg-accent text-background transition hover:bg-transparent hover:text-accent"
                     >
-                      Live <ArrowUpRight className="h-3 w-3" />
+                      Live <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
                   )}
                   {p.code && p.code !== "#" && (
@@ -90,9 +90,9 @@ export function Projects() {
                       href={p.code}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-1 px-4 py-1.5 text-[9px] font-mono uppercase tracking-wider rounded border border-border hover:border-accent hover:text-accent transition text-foreground"
+                      className="flex items-center gap-1 px-4 py-1.5 text-xs font-mono uppercase tracking-wider rounded border border-border hover:border-accent hover:text-accent transition text-foreground"
                     >
-                      <Github className="h-3 w-3" /> Code
+                      <Github className="h-3.5 w-3.5" /> Code
                     </a>
                   )}
                 </div>
@@ -108,15 +108,15 @@ export function Projects() {
                 <ArrowUpRight className="h-4 w-4 shrink-0 transition-all group-hover:rotate-45 text-muted-foreground" />
               </div>
               
-              <p className="mt-3 text-xs leading-relaxed" style={{ color: "var(--muted-foreground)" }}>
+              <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--muted-foreground)" }}>
                 {p.desc}
               </p>
               
-              <div className="mt-5 flex flex-wrap gap-1.5">
+              <div className="mt-5 flex flex-wrap gap-2">
                 {p.tags.map((t) => (
                   <span
                     key={t}
-                    className="rounded px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-wider border border-border bg-muted text-muted-foreground"
+                    className="rounded px-2.5 py-1 font-mono text-[11px] md:text-xs uppercase tracking-wider border border-border bg-muted text-muted-foreground"
                   >
                     {t}
                   </span>

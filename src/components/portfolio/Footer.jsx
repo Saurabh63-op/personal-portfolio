@@ -13,14 +13,14 @@ export function Footer() {
           <div className="font-display text-4xl font-light tracking-wide text-foreground">
             SAURABH<span style={{ color: "var(--accent)" }}>.</span>
           </div>
-          <p className="mt-4 max-w-sm text-xs leading-relaxed text-muted-foreground">
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
             Creative Developer with a builder's mindset. Designing and engineering fluid, high-performance web systems.
           </p>
         </div>
 
         <div>
-          <div className="mb-4 font-mono text-[9px] uppercase tracking-widest" style={{ color: "var(--accent)" }}>// navigate</div>
-          <ul className="space-y-2 text-xs">
+          <div className="mb-4 font-mono text-xs uppercase tracking-widest" style={{ color: "var(--accent)" }}>// navigate</div>
+          <ul className="space-y-2.5 text-sm">
             {["Home", "About", "Skills", "Work", "Contact"].map((l) => (
               <li key={l}>
                 <a href={`#${l.toLowerCase()}`} className="transition-colors hover:text-accent" style={{ color: "var(--muted-foreground)" }}>
@@ -32,7 +32,7 @@ export function Footer() {
         </div>
 
         <div>
-          <div className="mb-4 font-mono text-[9px] uppercase tracking-widest" style={{ color: "var(--accent-secondary)" }}>// elsewhere</div>
+          <div className="mb-4 font-mono text-xs uppercase tracking-widest" style={{ color: "var(--accent-secondary)" }}>// elsewhere</div>
           <div className="flex gap-3">
             {[
               { Icon: Github, href: "https://github.com/Saurabh63-op" },
@@ -66,12 +66,12 @@ export function Footer() {
         className="flex flex-col items-center justify-between gap-4 border-t pt-8 md:flex-row"
         style={{ borderColor: "rgba(255,255,255,0.06)" }}
       >
-        <div className="font-mono text-[9px] tracking-wider text-muted-foreground">
+        <div className="font-mono text-xs tracking-wider text-muted-foreground">
           © {new Date().getFullYear()} SAURABH KUMAR — Crafted with intent, motion & coffee.
         </div>
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="group flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-[9px] uppercase tracking-widest transition-all duration-300"
+          className="group flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-xs uppercase tracking-widest transition-all duration-300"
           style={{ borderColor: "rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.01)", color: "var(--muted-foreground)" }}
           onMouseEnter={(e) => {
             e.currentTarget.style.borderColor = "var(--accent)";

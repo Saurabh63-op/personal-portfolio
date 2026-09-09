@@ -60,11 +60,11 @@ export function About() {
             style={{ background: "oklch(0.84 0.08 85 / 4%)" }}
           />
           <div className="relative">
-            <p className="font-mono text-[9px] uppercase tracking-widest" style={{ color: "var(--accent)" }}>// the_story</p>
+            <p className="font-mono text-xs uppercase tracking-widest" style={{ color: "var(--accent)" }}>// the_story</p>
             <p className="mt-6 font-display text-2xl font-light leading-relaxed md:text-3xl" style={{ color: "var(--foreground)" }}>
               I'm <span className="text-gradient font-normal">Saurabh</span>, a frontend developer obsessed with the small details that make interfaces feel alive — the easing curve on a hover, the rhythm of a reveal, the weight of a button.
             </p>
-            <p className="mt-5 leading-relaxed text-sm" style={{ color: "var(--muted-foreground)" }}>
+            <p className="mt-5 leading-relaxed text-sm md:text-base" style={{ color: "var(--muted-foreground)" }}>
               I work at the intersection of <span style={{ color: "var(--accent)" }}>React</span>,{" "}
               <span style={{ color: "var(--accent-secondary)" }}>motion design</span>, and{" "}
               <span className="text-foreground">brand</span>, building sites that don't just inform — they perform.
@@ -77,7 +77,7 @@ export function About() {
                 { label: "MySQL & Database Optimization", v: 75 },
               ].map((s, i) => (
                 <div key={s.label}>
-                  <div className="mb-2 flex justify-between font-mono text-[9px] uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
+                  <div className="mb-2 flex justify-between font-mono text-xs uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>
                     <span>{s.label}</span><span>{s.v}%</span>
                   </div>
                   <div className="h-[2px] overflow-hidden rounded-full" style={{ background: "rgba(255,255,255,0.05)" }}>
@@ -109,7 +109,7 @@ export function About() {
                 >
                   <s.icon className="mb-3 h-4 w-4" style={{ color: "var(--accent-secondary)" }} />
                   <Counter to={s.to} suffix={s.suffix} value={s.value} />
-                  <div className="mt-2 font-mono text-[9px] uppercase tracking-widest" style={{ color: "var(--muted-foreground)" }}>
+                  <div className="mt-2 font-mono text-[11px] md:text-xs uppercase tracking-widest" style={{ color: "var(--muted-foreground)" }}>
                     {s.label}
                   </div>
                 </motion.div>
@@ -123,7 +123,7 @@ export function About() {
             className="absolute bottom-0 left-6 top-0 w-[1px]"
             style={{ background: "linear-gradient(to bottom, var(--accent), var(--border) 60%, transparent)" }}
           />
-          <p className="mb-8 font-mono text-[9px] uppercase tracking-widest pl-16" style={{ color: "var(--accent-secondary)" }}>
+          <p className="mb-8 font-mono text-xs uppercase tracking-widest pl-16" style={{ color: "var(--accent-secondary)" }}>
             // the_timeline
           </p>
           <div className="space-y-10">
@@ -142,9 +142,9 @@ export function About() {
                     transform: "translateX(-50%)",
                   }}
                 />
-                <div className="font-mono text-[10px] tracking-wider" style={{ color: "var(--accent)" }}>{t.year}</div>
+                <div className="font-mono text-xs tracking-wider font-medium" style={{ color: "var(--accent)" }}>{t.year}</div>
                 <h3 className="mt-1 font-display text-xl font-normal text-foreground">{t.title}</h3>
-                <div className="mt-0.5 font-mono text-[10px] uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>{t.company}</div>
+                <div className="mt-0.5 font-mono text-xs uppercase tracking-wider" style={{ color: "var(--muted-foreground)" }}>{t.company}</div>
                 <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--muted-foreground)" }}>{t.desc}</p>
               </motion.div>
             ))}

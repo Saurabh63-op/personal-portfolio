@@ -52,7 +52,7 @@ export function Nav() {
             <a
               key={l.href}
               href={l.href}
-              className="group relative font-mono text-[10px] uppercase tracking-widest transition-colors hover:text-foreground"
+              className="group relative font-mono text-xs uppercase tracking-widest transition-colors hover:text-foreground"
               style={{ color: "var(--muted-foreground)" }}
             >
               {l.label}
@@ -91,7 +91,7 @@ export function Nav() {
           </button>
           <a
             href="#contact"
-            className="hidden rounded-full border px-5 py-2 text-[10px] font-mono uppercase tracking-wider transition duration-300 md:inline-block"
+            className="hidden rounded-full border px-5 py-2 text-xs font-mono uppercase tracking-wider transition duration-300 md:inline-block"
             style={{
               borderColor: "var(--accent)",
               color: "var(--accent)",

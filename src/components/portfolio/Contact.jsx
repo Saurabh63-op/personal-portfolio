@@ -1,10 +1,10 @@
 import { motion } from "motion/react";
 import { useState } from "react";
-import { Github, Linkedin, Twitter, Mail, Send, Check } from "lucide-react";
+import { Github, Linkedin, Twitter, Mail, Send, Check, Loader2, AlertCircle } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 import { MagneticButton } from "./MagneticButton";
 
-function Field({ label, type = "text", textarea, value, onChange }) {
+function Field({ label, type = "text", textarea, value, onChange, required }) {
   const [focus, setFocus] = useState(false);
   const active = focus || value.length > 0;
   return (
@@ -12,6 +12,7 @@ function Field({ label, type = "text", textarea, value, onChange }) {
       {textarea ? (
         <textarea
           rows={5}
+          required={required}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onFocus={() => setFocus(true)}
@@ -26,6 +27,7 @@ function Field({ label, type = "text", textarea, value, onChange }) {
       ) : (
         <input
           type={type}
+          required={required}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onFocus={() => setFocus(true)}
@@ -41,8 +43,8 @@ function Field({ label, type = "text", textarea, value, onChange }) {
       <label
         className="pointer-events-none absolute left-5 font-mono uppercase tracking-[0.15em] transition-all duration-300"
         style={{
-          top: active ? "0.4rem" : "1.05rem",
-          fontSize: active ? "0.55rem" : "0.7rem",
+          top: active ? "0.45rem" : "1.1rem",
+          fontSize: active ? "0.68rem" : "0.82rem",
           color: active ? "var(--accent)" : "var(--muted-foreground)",
         }}
       >
@@ -56,12 +58,57 @@ export function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [msg, setMsg] = useState("");
+  const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    setSent(true);
-    setTimeout(() => { setSent(false); setName(""); setEmail(""); setMsg(""); }, 2500);
+    if (!name.trim() || !email.trim() || !msg.trim()) {
+      setError("Please fill in all fields.");
+      return;
+    }
+
+    setLoading(true);
+    setError("");
+
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/saurabhk40324@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          message: msg,
+          _subject: `Portfolio Message from ${name} (${email})`,
+          _template: "table",
+          _captcha: "false"
+        }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok && (data.success === "true" || data.success === true || data.message)) {
+        setSent(true);
+        setName("");
+        setEmail("");
+        setMsg("");
+        setTimeout(() => setSent(false), 5000);
+      } else {
+        setError(data.message || "Failed to send message. Please try again.");
+      }
+    } catch (err) {
+      console.error("Form submission error:", err);
+      // Fallback direct mailto if network blocked
+      window.location.href = `mailto:saurabhk40324@gmail.com?subject=Portfolio%20Inquiry%20from%20${encodeURIComponent(name)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${msg}`)}`;
+      setSent(true);
+      setTimeout(() => setSent(false), 4000);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -80,7 +127,7 @@ export function Contact() {
           </a>
 
           <div className="mt-12">
-            <div className="font-mono text-[9px] uppercase tracking-widest" style={{ color: "var(--muted-foreground)" }}>// find_me_on</div>
+            <div className="font-mono text-xs uppercase tracking-widest" style={{ color: "var(--muted-foreground)" }}>// find_me_on</div>
             <div className="mt-4 flex gap-3">
               {[
                 { Icon: Github, href: "https://github.com/Saurabh63-op" },
@@ -117,26 +164,44 @@ export function Contact() {
           viewport={{ once: true }}
           className="glass-card space-y-4 rounded-xl p-8 md:p-10 border border-white/5 bg-white/[0.01]"
         >
-          <Field label="Your name" value={name} onChange={setName} />
-          <Field label="Email address" type="email" value={email} onChange={setEmail} />
-          <Field label="Tell me about your project" textarea value={msg} onChange={setMsg} />
+          {error && (
+            <div className="flex items-center gap-2 rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-3 text-xs text-red-400">
+              <AlertCircle className="h-4 w-4 shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
 
-          <MagneticButton
-            onClick={submit}
-            className="group relative mt-4 w-full overflow-hidden rounded-full py-4 font-mono text-[10px] uppercase tracking-widest font-semibold transition-all duration-300"
-            style={sent
-              ? { background: "#10b981", color: "#ffffff" }
-              : { background: "var(--accent)", color: "var(--background)" }
+          <Field label="Your name" required value={name} onChange={setName} />
+          <Field label="Email address" type="email" required value={email} onChange={setEmail} />
+          <Field label="Tell me about your project" textarea required value={msg} onChange={setMsg} />
+
+          <button
+            type="submit"
+            disabled={loading || sent}
+            className="group relative mt-4 flex w-full items-center justify-center gap-2 overflow-hidden rounded-full py-4 font-mono text-xs uppercase tracking-widest font-semibold transition-all duration-300 disabled:opacity-80 cursor-pointer"
+            style={
+              sent
+                ? { background: "#10b981", color: "#ffffff" }
+                : { background: "var(--accent)", color: "var(--background)" }
             }
           >
-            <span className="relative z-10 flex items-center justify-center gap-2">
-              {sent ? (
-                <><Check className="h-4 w-4" /> Message Sent</>
-              ) : (
-                <>Send Message <Send className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" /></>
-              )}
-            </span>
-          </MagneticButton>
+            {loading ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                <span>Sending Message...</span>
+              </>
+            ) : sent ? (
+              <>
+                <Check className="h-4 w-4" />
+                <span>Message Sent to Saurabh!</span>
+              </>
+            ) : (
+              <>
+                <span>Send Message</span>
+                <Send className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+              </>
+            )}
+          </button>
         </motion.form>
       </div>
     </section>

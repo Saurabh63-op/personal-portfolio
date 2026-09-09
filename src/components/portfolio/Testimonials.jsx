@@ -49,7 +49,7 @@ export function Testimonials() {
                 </div>
                 <div>
                   <div className="font-sans text-sm font-medium text-foreground">{t.name}</div>
-                  <div className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground mt-0.5">{t.role}</div>
+                  <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground mt-0.5">{t.role}</div>
                 </div>
               </div>
             </motion.div>
@@ -58,7 +58,7 @@ export function Testimonials() {
           {/* Navigation Controls */}
           <div className="mt-12 flex items-center justify-between border-t pt-8" style={{ borderColor: "rgba(255,255,255,0.06)" }}>
             {/* Monospace Indicator */}
-            <div className="font-mono text-[10px] tracking-widest text-muted-foreground">
+            <div className="font-mono text-xs tracking-widest text-muted-foreground">
               [ 0{i + 1} / 0{items.length} ]
             </div>
             

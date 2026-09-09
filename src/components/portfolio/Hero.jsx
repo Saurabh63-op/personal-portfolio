@@ -26,14 +26,14 @@ export function Hero() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.2, duration: 0.6 }}
-          className="mx-auto mb-8 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-[9px] uppercase tracking-widest backdrop-blur"
+          className="mx-auto mb-8 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-xs uppercase tracking-widest backdrop-blur"
           style={{
             borderColor: "var(--border)",
             background: "var(--muted)",
             color: "var(--muted-foreground)",
           }}
         >
-          <Sparkles className="h-3 w-3 text-accent animate-pulse" />
+          <Sparkles className="h-3.5 w-3.5 text-accent animate-pulse" />
           Freelance Available — Q3 2026
           <span className="h-1.5 w-1.5 rounded-full" style={{ background: "#C8A97E" }} />
         </motion.div>
@@ -85,7 +85,7 @@ export function Hero() {
         >
           <MagneticButton
             href="#projects"
-            className="rounded-full px-8 py-3.5 text-[10px] font-mono uppercase tracking-widest text-background font-semibold transition-all duration-300"
+            className="rounded-full px-8 py-3.5 text-xs font-mono uppercase tracking-widest text-background font-semibold transition-all duration-300"
             style={{
               background: "var(--accent)",
               boxShadow: "0 4px 20px oklch(0.84 0.08 85 / 10%)",
@@ -95,7 +95,7 @@ export function Hero() {
           </MagneticButton>
           <MagneticButton
             href="#contact"
-            className="rounded-full border px-8 py-3.5 text-[10px] font-mono uppercase tracking-widest transition-all duration-300"
+            className="rounded-full border px-8 py-3.5 text-xs font-mono uppercase tracking-widest transition-all duration-300"
             style={{
               borderColor: "var(--border)",
               background: "transparent",
@@ -158,10 +158,10 @@ export function Hero() {
         <motion.div
           animate={{ y: [0, 6, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
-          className="flex flex-col items-center gap-2 font-mono text-[9px] uppercase tracking-[0.25em]"
+          className="flex flex-col items-center gap-2 font-mono text-xs uppercase tracking-[0.25em]"
           style={{ color: "var(--muted-foreground)" }}
         >
-          Scroll <ArrowDown className="h-3 w-3 text-accent" />
+          Scroll <ArrowDown className="h-3.5 w-3.5 text-accent" />
         </motion.div>
       </motion.div>
     </section>
