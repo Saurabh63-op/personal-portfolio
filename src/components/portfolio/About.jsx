@@ -56,6 +56,7 @@ const results = [
 const timeline = [
   { year: "2026", title: "Frontend Developer", company: "Freelance / Studio", desc: "Leading motion systems and design engineering for premium client web work." },
   { year: "2025", title: "Frontend Engineer", company: "SaaS Projects", desc: "Shipped 12+ React applications focused on cinematic UX and structural performance." },
+  { year: "2024", title: "Backend Developer", company: "PHP & Laravel Projects", desc: "Built CRMs and data tools with Laravel, PHP and MySQL — authentication, role-based access, REST APIs and bulk data imports." },
   { year: "2022", title: "UI Developer", company: "Freelance", desc: "Crafted bespoke marketing sites for SaaS and creative businesses." },
   { year: "2021", title: "Started the journey", company: "Self-taught", desc: "Fell in love with the intersection of code, motion, and design." },
 ];
