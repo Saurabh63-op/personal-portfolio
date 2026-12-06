@@ -129,6 +129,14 @@ html.dark .hero-bg {
 }
 .btn-outline:hover { background: var(--foreground); color: var(--background); }
 
+/* Parts of the hero sit on the dark video, so they always use light-on-dark tokens. */
+.hero-dark {
+  --foreground: #ffffff;
+  --background: #0a0a0a;
+  --muted-foreground: rgba(255, 255, 255, 0.75);
+  --border: rgba(255, 255, 255, 0.25);
+}
+
 .chip {
   display: inline-flex;
   align-items: center;

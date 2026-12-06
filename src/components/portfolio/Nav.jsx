@@ -51,7 +51,7 @@ export function Nav() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ delay: 0.9, duration: 0.5 }}
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled || open ? "border-b bg-background/85 backdrop-blur-md" : "border-b border-transparent"
+        scrolled || open ? "border-b bg-background/85 backdrop-blur-md" : "hero-dark border-b border-transparent text-foreground"
       }`}
     >
       <div className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between px-5 md:px-8">

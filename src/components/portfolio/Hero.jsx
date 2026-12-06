@@ -32,7 +32,29 @@ export function Hero() {
         };
 
   return (
-    <section ref={ref} id="home" className="hero-bg relative overflow-hidden pb-16 pt-32 md:pb-24 md:pt-40">
+    <>
+    {/* the hero itself fills exactly one screen */}
+    <section ref={ref} id="home" className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#04120f] pb-8 pt-28 md:pt-32">
+      {/* looping background video (a still poster when reduced motion is on) */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        {reduce ? (
+          <img src="/hero-poster.jpg" alt="" className="h-full w-full object-cover" />
+        ) : (
+          <video
+            className="h-full w-full object-cover"
+            src="/hero-video.mp4"
+            poster="/hero-poster.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+          />
+        )}
+        {/* dark veil keeps the light text readable in both themes */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/65" />
+      </div>
+
       {/* drifting glow orbs (parallax on scroll + slow float) */}
       <motion.div aria-hidden style={{ y: orbA }} className="pointer-events-none absolute -left-24 top-20 h-72 w-72 md:h-96 md:w-96">
         <motion.div
@@ -49,9 +71,9 @@ export function Hero() {
         />
       </motion.div>
 
-      <div className="relative mx-auto max-w-[1280px] px-5 md:px-8">
-        <div className="flex flex-col items-start gap-6 md:items-center md:text-center">
-          <motion.div {...rise(0)} className="inline-flex max-w-full items-center gap-2 rounded-full bg-background dark:bg-card py-1.5 pl-1.5 pr-4 shadow-sm sm:gap-3 sm:pr-5 ring-1 ring-black/5 dark:ring-white/10">
+      <div className="relative mx-auto flex w-full max-w-[1280px] flex-1 flex-col px-5 md:px-8">
+        <div className="hero-dark my-auto flex flex-col items-start gap-5 py-6 text-foreground md:items-center md:gap-6 md:text-center">
+          <motion.div {...rise(0)} className="inline-flex max-w-full items-center gap-2 rounded-full bg-white/10 py-1.5 pl-1.5 pr-4 ring-1 ring-white/25 backdrop-blur-md sm:gap-3 sm:pr-5">
             <span className="grid h-8 w-8 place-items-center rounded-full bg-accent text-xs font-semibold text-white">SK</span>
             <span className="flex items-center gap-2 whitespace-nowrap text-[11px] font-medium uppercase tracking-wide sm:text-sm">
               <span className="relative flex h-2 w-2">
@@ -63,7 +85,7 @@ export function Hero() {
           </motion.div>
 
           {/* word-by-word masked reveal */}
-          <h1 className="max-w-4xl text-[clamp(2.4rem,6.4vw,5rem)] font-medium leading-[1.08]" aria-label={headline.join(" ")}>
+          <h1 className="max-w-4xl text-[clamp(2.4rem,min(6.4vw,9vh),4.75rem)] font-medium leading-[1.08]" aria-label={headline.join(" ")}>
             {headline.map((w, i) => (
               <span key={w} className="mr-[0.25em] inline-block overflow-hidden pb-[0.08em] align-bottom last:mr-0" aria-hidden>
                 <motion.span
@@ -106,7 +128,7 @@ export function Hero() {
         {/* ticker strip */}
         <motion.div
           {...rise(1.1)}
-          className="mt-14 overflow-hidden"
+          className="hero-dark mt-4 overflow-hidden text-foreground"
           style={{
             WebkitMaskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
             maskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
@@ -121,12 +143,14 @@ export function Hero() {
             ))}
           </div>
         </motion.div>
-
-        <div className="mt-12">
-          <HeroBento reduce={reduce} />
-        </div>
       </div>
     </section>
+
+    {/* code card + stat tiles sit just below the first screen */}
+    <div className="mx-auto max-w-[1280px] px-5 pt-10 md:px-8 md:pt-14">
+      <HeroBento reduce={reduce} />
+    </div>
+    </>
   );
 }
 
