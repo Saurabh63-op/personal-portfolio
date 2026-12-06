@@ -93,7 +93,7 @@ function ProjectCard({ p, i }) {
           <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
 
           <div className="mt-4 flex flex-wrap gap-1.5">
-            {p.tags.map((t) => (<span key={t} className="chip !bg-background">{t}</span>))}
+            {p.tags.map((t) => (<span key={t} className="chip !bg-background dark:!bg-muted">{t}</span>))}
           </div>
 
           <div className="mt-5 flex flex-wrap gap-2">

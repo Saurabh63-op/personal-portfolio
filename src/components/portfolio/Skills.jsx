@@ -55,7 +55,7 @@ export function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.6, delay: (i % 2) * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="rounded-2xl border bg-background p-6 md:p-8"
+              className="rounded-2xl border bg-background p-6 dark:border-white/15 dark:bg-card md:p-8"
             >
               <span className="grid h-12 w-12 place-items-center rounded-full bg-accent-soft text-accent">
                 <g.icon className="h-5 w-5" />

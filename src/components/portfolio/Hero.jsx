@@ -51,7 +51,7 @@ export function Hero() {
 
       <div className="relative mx-auto max-w-[1280px] px-5 md:px-8">
         <div className="flex flex-col items-start gap-6 md:items-center md:text-center">
-          <motion.div {...rise(0)} className="inline-flex max-w-full items-center gap-2 rounded-full bg-background py-1.5 pl-1.5 pr-4 shadow-sm sm:gap-3 sm:pr-5 ring-1 ring-black/5 dark:ring-white/10">
+          <motion.div {...rise(0)} className="inline-flex max-w-full items-center gap-2 rounded-full bg-background dark:bg-card py-1.5 pl-1.5 pr-4 shadow-sm sm:gap-3 sm:pr-5 ring-1 ring-black/5 dark:ring-white/10">
             <span className="grid h-8 w-8 place-items-center rounded-full bg-accent text-xs font-semibold text-white">SK</span>
             <span className="flex items-center gap-2 whitespace-nowrap text-[11px] font-medium uppercase tracking-wide sm:text-sm">
               <span className="relative flex h-2 w-2">

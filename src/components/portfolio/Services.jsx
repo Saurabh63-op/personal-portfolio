@@ -42,7 +42,7 @@ function ServiceCard({ s, i, total, progress, reduce }) {
     <li className="sticky mb-6 last:mb-0 md:mb-10" style={{ top: `calc(5.5rem + ${i * 14}px)` }}>
       <motion.div
         style={reduce ? undefined : { scale, transformOrigin: "50% 0%" }}
-        className="group relative overflow-hidden rounded-3xl border bg-background shadow-sm dark:border-white/15 dark:bg-[#1f1f1f]"
+        className="group relative overflow-hidden rounded-3xl border bg-background shadow-sm dark:border-white/15 dark:bg-card"
       >
         <div className="grid min-h-[17rem] gap-5 p-6 md:min-h-[20rem] md:grid-cols-[1.2fr_1fr_auto] md:items-center md:gap-10 md:p-10">
           <h3 className="font-display text-[clamp(1.9rem,4.2vw,3.4rem)] font-medium leading-[1.05] transition-colors group-hover:text-accent">
@@ -52,7 +52,7 @@ function ServiceCard({ s, i, total, progress, reduce }) {
           <div>
             <p className="max-w-md text-muted-foreground">{s.desc}</p>
             <ul className="mt-4 flex flex-wrap gap-2">
-              {s.items.map((it) => (<li key={it} className="chip dark:bg-[#303030]">{it}</li>))}
+              {s.items.map((it) => (<li key={it} className="chip">{it}</li>))}
             </ul>
           </div>
           <a

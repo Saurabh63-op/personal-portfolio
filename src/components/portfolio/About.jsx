@@ -47,7 +47,7 @@ const results = [
   {
     title: "Fuel",
     icon: Coffee,
-    tone: "bg-black text-white dark:ring-1 dark:ring-white/15",
+    tone: "bg-black text-white dark:bg-[#2b2b2b] dark:ring-1 dark:ring-white/15",
     main: { to: 150, suffix: "+", label: "Cups of Coffee" },
     sub: { to: 96, suffix: "%", label: "Frontend Engineering" },
   },
