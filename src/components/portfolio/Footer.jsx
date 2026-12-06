@@ -1,91 +1,80 @@
-import { ArrowUp, Github, Linkedin, Twitter } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 
+const nav = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Services", href: "#services" },
+  { label: "Work", href: "#projects" },
+  { label: "Contact", href: "#contact" },
+];
+
+const social = [
+  { label: "GitHub", href: "https://github.com/Saurabh63-op" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/saurabh-kumar-a14643229?utm_source=share_via&utm_content=profile&utm_medium=member_android" },
+  { label: "Twitter", href: "#" },
+];
+
+// Black CTA band, as at the bottom of Fluxen.
 export function Footer() {
   return (
-    <footer className="relative z-10 mx-auto max-w-7xl px-6 pb-10 pt-20">
-      <div
-        className="h-[1px] w-full"
-        style={{ background: "rgba(255, 255, 255, 0.06)" }}
-      />
+    <footer className="bg-inverse text-inverse-foreground">
+      <div className="mx-auto max-w-[1280px] px-5 pb-6 pt-12 md:px-8 md:pb-8 md:pt-28">
+        <div className="flex flex-col items-start gap-5 md:items-center md:gap-8 md:text-center">
+          <h2 className="max-w-3xl text-[clamp(2.2rem,6vw,4.5rem)] font-medium leading-[1.05]">
+            Let's build your next project today
+          </h2>
+          <a
+            href="mailto:saurabhk40324@gmail.com"
+            className="inline-flex items-center gap-4 rounded-full bg-white py-1.5 pl-6 pr-1.5 font-display font-semibold text-black transition-transform hover:scale-[1.03]"
+          >
+            Say hello
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-accent text-white"><ArrowUpRight className="h-4 w-4" /></span>
+          </a>
+        </div>
 
-      <div className="grid gap-10 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
-          <div className="font-display text-4xl font-light tracking-wide text-foreground">
-            SAURABH<span style={{ color: "var(--accent)" }}>.</span>
+        <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-white/15 pt-7 md:mt-20 md:grid-cols-[1.5fr_1fr_1fr] md:gap-10 md:pt-10">
+          <div className="col-span-2 md:col-span-1">
+            <div className="font-display text-2xl font-semibold">Saurabh Kumar</div>
+            <p className="mt-3 max-w-sm text-sm text-white/65">
+              Creative Developer with a builder's mindset. Designing and engineering fluid, high-performance web systems.
+            </p>
           </div>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            Creative Developer with a builder's mindset. Designing and engineering fluid, high-performance web systems.
-          </p>
-        </div>
-
-        <div>
-          <div className="mb-4 font-mono text-xs uppercase tracking-widest" style={{ color: "var(--accent)" }}>// navigate</div>
-          <ul className="space-y-2.5 text-sm">
-            {["Home", "About", "Skills", "Work", "Contact"].map((l) => (
-              <li key={l}>
-                <a href={`#${l.toLowerCase()}`} className="transition-colors hover:text-accent" style={{ color: "var(--muted-foreground)" }}>
-                  {l}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <div className="mb-4 font-mono text-xs uppercase tracking-widest" style={{ color: "var(--accent-secondary)" }}>// elsewhere</div>
-          <div className="flex gap-3">
-            {[
-              { Icon: Github, href: "https://github.com/Saurabh63-op" },
-              { Icon: Linkedin, href: "https://www.linkedin.com/in/saurabh-kumar-a14643229?utm_source=share_via&utm_content=profile&utm_medium=member_android" },
-              { Icon: Twitter, href: "#" }
-            ].map(({ Icon, href }, i) => (
-              <a
-                key={i}
-                href={href}
-                target={href !== "#" ? "_blank" : undefined}
-                rel={href !== "#" ? "noopener noreferrer" : undefined}
-                className="grid h-10 w-10 place-items-center rounded-lg border transition-all duration-300"
-                style={{ borderColor: "rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.01)", color: "var(--muted-foreground)" }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = "var(--accent)";
-                  e.currentTarget.style.color = "var(--accent)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)";
-                  e.currentTarget.style.color = "var(--muted-foreground)";
-                }}
-              >
-                <Icon className="h-4 w-4" />
-              </a>
-            ))}
+          <div>
+            <div className="mb-4 text-sm text-white/50">Navigate</div>
+            <ul className="space-y-2 text-sm">
+              {nav.map((l) => (<li key={l.label}><a href={l.href} className="text-white/85 transition-colors hover:text-white">{l.label}</a></li>))}
+            </ul>
+          </div>
+          <div>
+            <div className="mb-4 text-sm text-white/50">Elsewhere</div>
+            <ul className="space-y-2 text-sm">
+              {social.map((l) => (
+                <li key={l.label}>
+                  <a
+                    href={l.href}
+                    target={l.href !== "#" ? "_blank" : undefined}
+                    rel={l.href !== "#" ? "noopener noreferrer" : undefined}
+                    className="text-white/85 transition-colors hover:text-white"
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
-      </div>
 
-      <div
-        className="flex flex-col items-center justify-between gap-4 border-t pt-8 md:flex-row"
-        style={{ borderColor: "rgba(255,255,255,0.06)" }}
-      >
-        <div className="font-mono text-xs tracking-wider text-muted-foreground">
-          © {new Date().getFullYear()} SAURABH KUMAR — Crafted with intent, motion & coffee.
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-white/15 pt-5 text-sm md:mt-12 md:gap-4 md:pt-6 text-white/60 sm:flex-row sm:items-center">
+          <div>© {new Date().getFullYear()} Saurabh Kumar — Crafted with intent, motion &amp; coffee.</div>
+          <button
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-1.5 text-white/85 transition-colors hover:bg-white hover:text-black"
+          >
+            <ArrowUp className="h-4 w-4" /> Back to top
+          </button>
         </div>
-        <button
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="group flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-xs uppercase tracking-widest transition-all duration-300"
-          style={{ borderColor: "rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.01)", color: "var(--muted-foreground)" }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.borderColor = "var(--accent)";
-            e.currentTarget.style.color = "var(--accent)";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)";
-            e.currentTarget.style.color = "var(--muted-foreground)";
-          }}
-        >
-          <ArrowUp className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5" /> Back to top
-        </button>
       </div>
     </footer>
   );
 }
-

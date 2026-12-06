@@ -1,58 +1,13 @@
 import { motion } from "motion/react";
 import { useState } from "react";
-import { Github, Linkedin, Twitter, Mail, Send, Check, Loader2, AlertCircle } from "lucide-react";
+import { Mail, Check, Loader2, AlertCircle, ArrowUpRight, Github, Linkedin, Twitter } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
-import { MagneticButton } from "./MagneticButton";
 
-function Field({ label, type = "text", textarea, value, onChange, required }) {
-  const [focus, setFocus] = useState(false);
-  const active = focus || value.length > 0;
-  return (
-    <div className="relative">
-      {textarea ? (
-        <textarea
-          rows={5}
-          required={required}
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          onFocus={() => setFocus(true)}
-          onBlur={() => setFocus(false)}
-          className="peer w-full resize-none rounded-lg border px-5 pb-3 pt-7 outline-none transition-all duration-300"
-          style={{
-            borderColor: focus ? "var(--accent)" : "rgba(255,255,255,0.06)",
-            background: "rgba(255,255,255,0.01)",
-            color: "var(--foreground)",
-          }}
-        />
-      ) : (
-        <input
-          type={type}
-          required={required}
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          onFocus={() => setFocus(true)}
-          onBlur={() => setFocus(false)}
-          className="peer w-full rounded-lg border px-5 pb-3 pt-6 outline-none transition-all duration-300"
-          style={{
-            borderColor: focus ? "var(--accent)" : "rgba(255,255,255,0.06)",
-            background: "rgba(255,255,255,0.01)",
-            color: "var(--foreground)",
-          }}
-        />
-      )}
-      <label
-        className="pointer-events-none absolute left-5 font-mono uppercase tracking-[0.15em] transition-all duration-300"
-        style={{
-          top: active ? "0.45rem" : "1.1rem",
-          fontSize: active ? "0.68rem" : "0.82rem",
-          color: active ? "var(--accent)" : "var(--muted-foreground)",
-        }}
-      >
-        {label}
-      </label>
-    </div>
-  );
-}
+const socials = [
+  { Icon: Github, label: "GitHub", href: "https://github.com/Saurabh63-op" },
+  { Icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/saurabh-kumar-a14643229?utm_source=share_via&utm_content=profile&utm_medium=member_android" },
+  { Icon: Twitter, label: "Twitter", href: "#" },
+];
 
 export function Contact() {
   const [name, setName] = useState("");
@@ -112,99 +67,71 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative z-10 mx-auto max-w-7xl px-6 py-32">
-      <SectionHeading index="06" subtitle="Contact" title={<>Let&apos;s build something <span className="text-gradient italic">unforgettable.</span></>} />
-
-      <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
+    <section id="contact" className="mx-auto max-w-[1280px] px-5 py-20 md:px-8 md:py-28">
+      <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
-          <p className="text-lg font-light leading-relaxed text-muted-foreground">
+          <SectionHeading eyebrow="Contact" title="Let's build something" muted="unforgettable.">
             Have a project in mind or just want to say hi? My inbox is always open — I usually reply within 24 hours.
-          </p>
+          </SectionHeading>
 
-          <a href="mailto:saurabhk40324@gmail.com" className="mt-12 inline-flex items-center gap-3 font-display text-2xl md:text-3xl text-foreground hover:text-accent transition-colors duration-300">
-            <Mail className="h-5 w-5 text-accent" />
-            <span>saurabhk40324@gmail.com</span>
+          <a
+            href="mailto:saurabhk40324@gmail.com"
+            className="inline-flex items-center gap-3 break-all font-display text-lg font-medium transition-colors hover:text-accent md:text-2xl"
+          >
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-accent-soft text-accent"><Mail className="h-5 w-5" /></span>
+            saurabhk40324@gmail.com
           </a>
 
-          <div className="mt-12">
-            <div className="font-mono text-xs uppercase tracking-widest" style={{ color: "var(--muted-foreground)" }}>// find_me_on</div>
-            <div className="mt-4 flex gap-3">
-              {[
-                { Icon: Github, href: "https://github.com/Saurabh63-op" },
-                { Icon: Linkedin, href: "https://www.linkedin.com/in/saurabh-kumar-a14643229?utm_source=share_via&utm_content=profile&utm_medium=member_android" },
-                { Icon: Twitter, href: "#" }
-              ].map(({ Icon, href }, i) => (
-                <a
-                  key={i}
-                  href={href}
-                  target={href !== "#" ? "_blank" : undefined}
-                  rel={href !== "#" ? "noopener noreferrer" : undefined}
-                  className="group grid h-10 w-10 place-items-center rounded-lg border transition-all duration-300"
-                  style={{ borderColor: "rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.01)", color: "var(--muted-foreground)" }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = "var(--accent)";
-                    e.currentTarget.style.color = "var(--accent)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)";
-                    e.currentTarget.style.color = "var(--muted-foreground)";
-                  }}
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              ))}
-            </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            {socials.map(({ Icon, label, href }) => (
+              <a
+                key={label}
+                href={href}
+                target={href !== "#" ? "_blank" : undefined}
+                rel={href !== "#" ? "noopener noreferrer" : undefined}
+                className="btn-outline !px-4 !py-2.5 !text-sm"
+              >
+                <Icon className="h-4 w-4" /> {label}
+              </a>
+            ))}
           </div>
         </div>
 
         <motion.form
           onSubmit={submit}
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="glass-card space-y-4 rounded-xl p-8 md:p-10 border border-white/5 bg-white/[0.01]"
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.6 }}
+          className="space-y-4 rounded-2xl bg-card p-5 md:p-8"
         >
+          <div>
+            <label htmlFor="c-name" className="mb-1.5 block text-sm font-medium">Your name</label>
+            <input id="c-name" className="field" placeholder="Jane Doe" required value={name} onChange={(e) => setName(e.target.value)} />
+          </div>
+          <div>
+            <label htmlFor="c-email" className="mb-1.5 block text-sm font-medium">Email address</label>
+            <input id="c-email" type="email" className="field" placeholder="jane@example.com" required value={email} onChange={(e) => setEmail(e.target.value)} />
+          </div>
+          <div>
+            <label htmlFor="c-msg" className="mb-1.5 block text-sm font-medium">Tell me about your project</label>
+            <textarea id="c-msg" rows={5} className="field resize-none" placeholder="What are you building?" required value={msg} onChange={(e) => setMsg(e.target.value)} />
+          </div>
+
           {error && (
-            <div className="flex items-center gap-2 rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-3 text-xs text-red-400">
-              <AlertCircle className="h-4 w-4 shrink-0" />
-              <span>{error}</span>
+            <div role="alert" className="flex items-center gap-2 text-sm text-danger">
+              <AlertCircle className="h-4 w-4 shrink-0" /> {error}
             </div>
           )}
 
-          <Field label="Your name" required value={name} onChange={setName} />
-          <Field label="Email address" type="email" required value={email} onChange={setEmail} />
-          <Field label="Tell me about your project" textarea required value={msg} onChange={setMsg} />
-
-          <button
-            type="submit"
-            disabled={loading || sent}
-            className="group relative mt-4 flex w-full items-center justify-center gap-2 overflow-hidden rounded-full py-4 font-mono text-xs uppercase tracking-widest font-semibold transition-all duration-300 disabled:opacity-80 cursor-pointer"
-            style={
-              sent
-                ? { background: "#10b981", color: "#ffffff" }
-                : { background: "var(--accent)", color: "var(--background)" }
-            }
-          >
-            {loading ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" />
-                <span>Sending Message...</span>
-              </>
-            ) : sent ? (
-              <>
-                <Check className="h-4 w-4" />
-                <span>Message Sent to Saurabh!</span>
-              </>
-            ) : (
-              <>
-                <span>Send Message</span>
-                <Send className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-              </>
-            )}
+          <button type="submit" disabled={loading || sent} className="btn mt-2 w-full justify-between" style={sent ? { background: "#16a34a", borderColor: "#16a34a" } : undefined}>
+            <span>{loading ? "Sending..." : sent ? "Message sent to Saurabh!" : "Send message"}</span>
+            <span className="btn-icon">
+              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : sent ? <Check className="h-4 w-4" /> : <ArrowUpRight className="h-4 w-4" />}
+            </span>
           </button>
         </motion.form>
       </div>
     </section>
   );
 }
-

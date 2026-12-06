@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMin slice">
+  <defs>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="90" />
+    </filter>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#126e6e" fill-opacity="0.22" />
+    </pattern>
+    <radialGradient id="dotFade" cx="50%" cy="38%" r="65%">
+      <stop offset="0" stop-color="#fff" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+    </radialGradient>
+    <mask id="dotMask"><rect width="1600" height="1000" fill="url(#dotFade)" /></mask>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#f6fbfa" />
+
+  <!-- soft glows -->
+  <g filter="url(#blur)">
+    <circle cx="170" cy="130" r="280" fill="#2bb3a3" fill-opacity="0.38" />
+    <circle cx="1450" cy="90" r="320" fill="#126e6e" fill-opacity="0.30" />
+    <circle cx="800" cy="720" r="300" fill="#7fd6cf" fill-opacity="0.35" />
+    <circle cx="1500" cy="780" r="240" fill="#f4c9a8" fill-opacity="0.35" />
+  </g>
+
+  <!-- dot grid -->
+  <rect width="1600" height="1000" fill="url(#dots)" mask="url(#dotMask)" />
+
+  <!-- concentric arcs (echo the logo) -->
+  <g fill="none" stroke="#126e6e" stroke-linecap="round">
+    <g stroke-opacity="0.16" stroke-width="1.5" transform="translate(1380 -40)">
+      <circle r="140" /><circle r="230" /><circle r="320" /><circle r="410" /><circle r="500" />
+    </g>
+    <g stroke-opacity="0.13" stroke-width="1.5" transform="translate(120 760)">
+      <circle r="120" /><circle r="210" /><circle r="300" /><circle r="390" />
+    </g>
+    <path d="M-40 560 C 300 430, 560 700, 900 560 S 1400 430, 1660 540" stroke-opacity="0.16" stroke-width="2" />
+    <path d="M-40 620 C 320 500, 560 760, 900 620 S 1400 500, 1660 600" stroke-opacity="0.10" stroke-width="2" />
+  </g>
+</svg>

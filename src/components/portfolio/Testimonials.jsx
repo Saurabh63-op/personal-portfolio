@@ -1,6 +1,6 @@
-import { motion, AnimatePresence } from "motion/react";
-import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Quote } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 
 const items = [
@@ -10,79 +10,108 @@ const items = [
   { name: "Alex Morgan", role: "CTO, Pulse", text: "Rare combination — engineering rigor with the eye of a designer. Our conversion went up 38% after the redesign.", avatar: "AM" },
 ];
 
+const isMobile = () => window.matchMedia("(max-width: 767px)").matches;
+
+// Mobile: a swipeable (scroll-snap) carousel that also advances by itself.
+// md and up: the original 2x2 grid.
 export function Testimonials() {
-  const [i, setI] = useState(0);
-  
-  useEffect(() => {
-    const id = setInterval(() => setI((x) => (x + 1) % items.length), 6000);
-    return () => clearInterval(id);
+  const reduce = useReducedMotion();
+  const trackRef = useRef(null);
+  const paused = useRef(false);
+  const resumeTimer = useRef(0);
+  const [active, setActive] = useState(0);
+
+  const goTo = useCallback((i) => {
+    const el = trackRef.current;
+    const card = el?.children[i];
+    if (!card) return;
+    el.scrollTo({ left: card.offsetLeft - (el.clientWidth - card.clientWidth) / 2, behavior: "smooth" });
   }, []);
 
-  const prev = () => setI((x) => (x - 1 + items.length) % items.length);
-  const next = () => setI((x) => (x + 1) % items.length);
+  // keep the dots in sync with whatever card is centred (swipe or auto)
+  const onScroll = () => {
+    const el = trackRef.current;
+    if (!el) return;
+    const mid = el.scrollLeft + el.clientWidth / 2;
+    let best = 0, dist = Infinity;
+    [...el.children].forEach((c, i) => {
+      const d = Math.abs(c.offsetLeft + c.clientWidth / 2 - mid);
+      if (d < dist) { dist = d; best = i; }
+    });
+    setActive(best);
+  };
 
-  const t = items[i];
+  // auto-advance every 4s (mobile only), paused while the user is touching/swiping
+  useEffect(() => {
+    if (reduce) return;
+    const id = setInterval(() => {
+      if (paused.current || !isMobile()) return;
+      goTo((active + 1) % items.length);
+    }, 4000);
+    return () => clearInterval(id);
+  }, [active, reduce, goTo]);
+
+  const hold = () => { paused.current = true; clearTimeout(resumeTimer.current); };
+  const release = () => { clearTimeout(resumeTimer.current); resumeTimer.current = setTimeout(() => { paused.current = false; }, 3000); };
 
   return (
-    <section className="relative z-10 mx-auto max-w-7xl px-6 py-32">
-      <SectionHeading index="05" subtitle="Words" title={<>Kind <span className="text-gradient italic">words.</span></>} />
+    <section className="mx-auto max-w-[1280px] px-5 py-16 md:px-8 md:py-28">
+      <SectionHeading eyebrow="Testimonials" title="Loved by" muted="our community" center>
+        Kind words from the people I've built with.
+      </SectionHeading>
 
-      <div className="relative">
-        <div className="glass-card relative overflow-hidden rounded-xl p-8 md:p-16 border border-white/5 bg-white/[0.01]">
-          <Quote className="absolute right-8 top-8 h-16 w-16 opacity-[0.02] text-foreground pointer-events-none" />
-
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, x: 10 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -10 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      <motion.div
+        initial={{ opacity: 0, y: 28 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-40px" }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <div
+          ref={trackRef}
+          onScroll={onScroll}
+          onPointerDown={hold}
+          onPointerUp={release}
+          onPointerCancel={release}
+          onTouchStart={hold}
+          onTouchEnd={release}
+          onMouseEnter={hold}
+          onMouseLeave={release}
+          className="relative -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0"
+        >
+          {items.map((t) => (
+            <figure
+              key={t.name}
+              className="flex w-[85%] shrink-0 snap-center flex-col justify-between rounded-2xl bg-card p-6 md:w-auto md:p-8"
             >
-              <p className="font-display text-2xl leading-relaxed md:text-3.5xl font-light text-foreground tracking-wide">
+              <Quote className="h-7 w-7 text-accent" />
+              <blockquote className="mt-6 font-display text-lg font-medium leading-snug tracking-tight md:text-2xl">
                 &ldquo;{t.text}&rdquo;
-              </p>
-              
-              <div className="mt-12 flex items-center gap-4">
-                <div className="grid h-12 w-12 place-items-center rounded-full border border-white/10 font-mono text-xs text-accent bg-white/[0.03]">
-                  {t.avatar}
-                </div>
-                <div>
-                  <div className="font-sans text-sm font-medium text-foreground">{t.name}</div>
-                  <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground mt-0.5">{t.role}</div>
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Navigation Controls */}
-          <div className="mt-12 flex items-center justify-between border-t pt-8" style={{ borderColor: "rgba(255,255,255,0.06)" }}>
-            {/* Monospace Indicator */}
-            <div className="font-mono text-xs tracking-widest text-muted-foreground">
-              [ 0{i + 1} / 0{items.length} ]
-            </div>
-            
-            {/* Arrows */}
-            <div className="flex gap-2">
-              <button
-                onClick={prev}
-                className="grid h-8 w-8 place-items-center rounded-full border border-white/10 hover:border-accent hover:text-accent transition duration-300"
-                style={{ background: "rgba(255,255,255,0.01)" }}
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-              </button>
-              <button
-                onClick={next}
-                className="grid h-8 w-8 place-items-center rounded-full border border-white/10 hover:border-accent hover:text-accent transition duration-300"
-                style={{ background: "rgba(255,255,255,0.01)" }}
-              >
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </div>
+              </blockquote>
+              <figcaption className="mt-8 flex items-center gap-3">
+                <span className="grid h-11 w-11 place-items-center rounded-full bg-accent text-sm font-semibold text-white">{t.avatar}</span>
+                <span>
+                  <span className="block font-medium">{t.name}</span>
+                  <span className="block text-sm text-muted-foreground">{t.role}</span>
+                </span>
+              </figcaption>
+            </figure>
+          ))}
         </div>
-      </div>
+
+        {/* dots (mobile) */}
+        <div className="mt-5 flex justify-center gap-2 md:hidden" role="tablist" aria-label="Testimonials">
+          {items.map((t, i) => (
+            <button
+              key={t.name}
+              role="tab"
+              aria-selected={i === active}
+              aria-label={`Show testimonial ${i + 1}`}
+              onClick={() => { goTo(i); hold(); release(); }}
+              className={`h-2 rounded-full transition-all duration-300 ${i === active ? "w-6 bg-accent" : "w-2 bg-border"}`}
+            />
+          ))}
+        </div>
+      </motion.div>
     </section>
   );
 }
-

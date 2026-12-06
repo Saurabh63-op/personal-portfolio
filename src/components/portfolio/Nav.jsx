@@ -1,9 +1,8 @@
 import { motion, AnimatePresence } from "motion/react";
-import { Music2, MicVocal, Menu, X, Sun, Moon } from "lucide-react";
+import { Menu, X, Sun, Moon, ArrowUpRight } from "lucide-react";
 import { useState, useEffect } from "react";
 
 const links = [
-  { href: "#home", label: "Home" },
   { href: "#about", label: "About" },
   { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Work" },
@@ -11,151 +10,113 @@ const links = [
   { href: "#contact", label: "Contact" },
 ];
 
+function Logo() {
+  return (
+    <a href="#home" className="flex items-center gap-2.5" aria-label="Saurabh Kumar — home">
+      <span className="grid h-10 w-10 place-items-center rounded-full bg-accent text-white">
+        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+          <path d="M3 18a9 9 0 0 1 18 0" />
+          <path d="M7 18a5 5 0 0 1 10 0" />
+          <path d="M11 18a1 1 0 0 1 2 0" />
+        </svg>
+      </span>
+      <span className="font-display text-xl font-semibold tracking-tight">Saurabh</span>
+    </a>
+  );
+}
+
 export function Nav() {
-  const [music, setMusic] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
-  const [isLight, setIsLight] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [isDark, setIsDark] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    setIsLight(document.documentElement.classList.contains("light"));
+    setIsDark(document.documentElement.classList.contains("dark"));
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const toggleTheme = () => {
-    const nextVal = !isLight;
-    setIsLight(nextVal);
-    if (nextVal) {
-      document.documentElement.classList.add("light");
-      localStorage.setItem("theme", "light");
-    } else {
-      document.documentElement.classList.remove("light");
-      localStorage.setItem("theme", "dark");
-    }
+    const next = !isDark;
+    setIsDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    localStorage.setItem("theme", next ? "dark" : "light");
   };
 
   return (
     <motion.header
-      initial={{ y: -40, opacity: 0 }}
+      initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ delay: 1.1, duration: 0.6 }}
-      className="fixed inset-x-0 top-4 z-50 mx-auto w-[min(1200px,94%)]"
+      transition={{ delay: 0.9, duration: 0.5 }}
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        scrolled || open ? "border-b bg-background/85 backdrop-blur-md" : "border-b border-transparent"
+      }`}
     >
-      <div className="glass flex items-center justify-between rounded-full px-5 py-3">
-        <a href="#home" className="font-display text-xl font-medium tracking-tight">
-          <span className="text-gradient">Saurabh</span>  
-          <span
-            className="ml-1 inline-block h-1.5 w-1.5 rounded-full align-middle"
-            style={{ background: "var(--accent)" }}
-          />
-        </a>
-        <nav className="hidden items-center gap-7 md:flex">
+      <div className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between px-5 md:px-8">
+        <Logo />
+
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
           {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="group relative font-mono text-xs uppercase tracking-widest transition-colors hover:text-foreground"
-              style={{ color: "var(--muted-foreground)" }}
-            >
+            <a key={l.href} href={l.href} className="text-[15px] font-medium text-muted-foreground transition-colors hover:text-foreground">
               {l.label}
-              <span
-                className="absolute -bottom-1 left-0 h-[1px] w-0 transition-all duration-300 group-hover:w-full"
-                style={{ background: "var(--accent)" }}
-              />
             </a>
           ))}
         </nav>
+
         <div className="flex items-center gap-2">
-          {/* Theme Toggle Button */}
           <button
             onClick={toggleTheme}
-            className="grid h-9 w-9 place-items-center rounded-full border transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
-            style={{ borderColor: "var(--border)", color: "var(--muted-foreground)" }}
             aria-label="Toggle theme"
+            className="grid h-10 w-10 place-items-center rounded-full border transition-colors hover:bg-card"
           >
-            {isLight ? (
-              <Moon className="h-4 w-4 text-accent" />
-            ) : (
-              <Sun className="h-4 w-4 text-accent" />
-            )}
+            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
-
-          <button
-            onClick={() => setMusic((m) => !m)}
-            className="grid h-9 w-9 place-items-center rounded-full border transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
-            style={{ borderColor: "var(--border)", color: "var(--muted-foreground)" }}
-          >
-            {music ? (
-              <Music2 className="h-4 w-4 animate-pulse text-accent" />
-            ) : (
-              <MicVocal className="h-4 w-4 opacity-60" />
-            )}
-          </button>
-          <a
-            href="#contact"
-            className="hidden rounded-full border px-5 py-2 text-xs font-mono uppercase tracking-wider transition duration-300 md:inline-block"
-            style={{
-              borderColor: "var(--accent)",
-              color: "var(--accent)",
-              background: "transparent",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = "var(--accent)";
-              e.currentTarget.style.color = "var(--background)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = "transparent";
-              e.currentTarget.style.color = "var(--accent)";
-            }}
-          >
-            Let's Talk
+          <a href="#contact" className="btn hidden !pl-5 md:inline-flex">
+            Let's talk
+            <span className="btn-icon !h-9 !w-9"><ArrowUpRight className="h-4 w-4" /></span>
           </a>
           <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="grid h-9 w-9 place-items-center rounded-full border transition md:hidden hover:border-[var(--accent)] hover:text-[var(--accent)]"
-            style={{ borderColor: "var(--border)", color: "var(--muted-foreground)" }}
+            onClick={() => setOpen(!open)}
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            className="grid h-10 w-10 place-items-center rounded-full border md:hidden"
           >
-            {isOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
       <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -15, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -15, scale: 0.95 }}
-            transition={{ duration: 0.2 }}
-            className="glass mt-2 flex flex-col rounded-3xl p-5 md:hidden"
+        {open && (
+          <motion.nav
+            aria-label="Mobile"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="overflow-hidden md:hidden"
           >
-            <nav className="flex flex-col gap-4">
+            <div className="flex flex-col px-5 pb-6">
               {links.map((l) => (
                 <a
                   key={l.href}
                   href={l.href}
-                  onClick={() => setIsOpen(false)}
-                  className="font-mono text-xs uppercase tracking-widest transition-colors hover:text-foreground py-2 border-b border-white/5"
-                  style={{ color: "var(--muted-foreground)" }}
+                  onClick={() => setOpen(false)}
+                  className="border-t py-4 font-display text-2xl font-medium"
                 >
                   {l.label}
                 </a>
               ))}
-              <a
-                href="#contact"
-                onClick={() => setIsOpen(false)}
-                className="mt-2 text-center rounded-full border py-3 text-xs font-mono uppercase tracking-wider transition"
-                style={{
-                  borderColor: "var(--accent)",
-                  color: "var(--accent)",
-                  background: "transparent",
-                }}
-              >
-                Let's Talk
+              <a href="#contact" onClick={() => setOpen(false)} className="btn mt-4 w-fit">
+                Let's talk
+                <span className="btn-icon"><ArrowUpRight className="h-4 w-4" /></span>
               </a>
-            </nav>
-          </motion.div>
+            </div>
+          </motion.nav>
         )}
       </AnimatePresence>
     </motion.header>
   );
 }
-
