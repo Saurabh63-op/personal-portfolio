@@ -36,8 +36,7 @@ const services = [
 function ServiceCard({ s, i, total, progress, reduce }) {
   const targetScale = 1 - (total - 1 - i) * 0.045;
   const scale = useTransform(progress, [i / total, 1], [1, targetScale]);
-  const dim = useTransform(progress, [i / total, 1], [0, i === total - 1 ? 0 : 0.25]);
-
+  const dim = useTransform(progress, [i / total, 1], [0, 0.25]);
   return (
     <li className="sticky mb-6 last:mb-0 md:mb-10" style={{ top: `calc(5.5rem + ${i * 14}px)` }}>
       <motion.div
