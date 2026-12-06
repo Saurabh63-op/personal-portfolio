@@ -34,7 +34,7 @@ export function Hero() {
   return (
     <>
     {/* the hero itself fills exactly one screen */}
-    <section ref={ref} id="home" className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#04120f] pb-8 pt-28 md:pt-32">
+    <section ref={ref} id="home" className="relative flex min-h-[min(100svh,60rem)] flex-col overflow-hidden bg-[#04120f] pb-8 pt-28 md:pt-32">
       {/* looping background video (a still poster when reduced motion is on) */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         {reduce ? (
