@@ -43,7 +43,7 @@ export function Skills() {
   return (
     <section id="skills" className="bg-surface py-20 md:py-28">
       <div className="mx-auto max-w-[1280px] px-5 md:px-8">
-        <SectionHeading eyebrow="Skills" title="Skills that fuel" muted="my passion">
+        <SectionHeading title="Skills that fuel" muted="my passion">
           The tools I reach for every day, and how comfortable I am with each.
         </SectionHeading>
 

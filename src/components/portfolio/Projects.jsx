@@ -7,7 +7,7 @@ import { Button } from "./Button";
 const projects = [
   {
     title: "RealState CRM",
-    short: "CRM",
+    image: "/project-crm.svg",
     desc: "A premium, high-performance real estate CRM application built to track leads, follow-ups, inventory, and agent roles efficiently.",
     tags: ["Laravel", "PHP", "Blade", "MySQL", "Tailwind CSS"],
     live: "#",
@@ -16,7 +16,7 @@ const projects = [
   },
   {
     title: "Upload Attendance System",
-    short: "PHP",
+    image: "/project-attendance.svg",
     desc: "A specialized PHP backend tool designed to parse, validate, and upload bulk student/employee attendance data to MySQL database.",
     tags: ["PHP", "MySQL", "HTML5", "JavaScript"],
     live: "#",
@@ -25,7 +25,7 @@ const projects = [
   },
   {
     title: "Cinematic React Portfolio",
-    short: "UI",
+    image: "/project-portfolio.svg",
     desc: "A premium, brand-forward, fluid portfolio website showcasing developer skills with interactive motion and a fluid, responsive layout.",
     tags: ["React", "Motion", "Tailwind CSS", "Vite"],
     live: "https://github.com/Saurabh63-op",
@@ -70,13 +70,14 @@ function ProjectCard({ p, i }) {
         className="flex h-full flex-col rounded-2xl bg-card p-3 will-change-transform"
       >
         <a href={p.code} target="_blank" rel="noopener noreferrer" aria-label={`${p.title} source code`} className="block">
-          <div className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-xl" style={p.visual}>
-            <span
-              className="select-none font-display text-[clamp(4rem,9vw,7rem)] font-semibold leading-none tracking-tight opacity-90 transition-transform duration-700 group-hover:scale-110"
-              style={reduce ? undefined : { transform: "translateZ(40px)" }}
-            >
-              {p.short}
-            </span>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-xl" style={p.visual}>
+            <img
+              src={p.image}
+              alt={`${p.title} preview`}
+              loading="lazy"
+              draggable={false}
+              className="h-full w-full select-none object-cover transition-transform duration-700 group-hover:scale-105"
+            />
             {!reduce && (
               <motion.div aria-hidden style={{ background: glare, opacity: glareOpacity }} className="pointer-events-none absolute inset-0 transition-opacity duration-300" />
             )}
@@ -118,7 +119,7 @@ export function Projects() {
     <section id="projects" className="mx-auto max-w-[1280px] px-5 py-20 md:px-8 md:py-28">
       <div className="mb-12 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between">
         <div className="[&>div]:mb-0">
-          <SectionHeading eyebrow="Projects" title="Projects that" muted="define my work">
+          <SectionHeading title="Projects that" muted="define my work">
             Selected builds that show my range across backend systems and polished frontends.
           </SectionHeading>
         </div>

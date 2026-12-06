@@ -173,7 +173,6 @@ export function About() {
       {/* results */}
       <section className="mx-auto max-w-[1280px] px-5 pt-20 md:px-8 md:pt-28">
         <SectionHeading
-          eyebrow="By the numbers"
           title="Built with care,"
           muted="shipped with intent"
         >
@@ -224,8 +223,7 @@ export function About() {
       {/* about */}
       <section id="about" className="mx-auto max-w-[1280px] px-5 py-20 md:px-8 md:py-28">
         <div className="flex flex-col items-center text-center">
-          <span className="eyebrow">About me</span>
-          <motion.p {...fade()} className="mt-6 max-w-3xl text-lg text-muted-foreground md:text-xl">
+          <motion.p {...fade()} className="max-w-3xl text-lg text-muted-foreground md:text-xl">
             I'm Saurabh, a frontend developer obsessed with the small details that make interfaces feel alive — the easing curve on a hover, the rhythm of a reveal, the weight of a button.
           </motion.p>
           <motion.h2 {...fade(0.05)} className="mt-6 max-w-4xl text-[clamp(1.8rem,4vw,3.25rem)] font-medium leading-[1.15]">

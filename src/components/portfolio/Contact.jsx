@@ -70,7 +70,7 @@ export function Contact() {
     <section id="contact" className="mx-auto max-w-[1280px] px-5 py-20 md:px-8 md:py-28">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
-          <SectionHeading eyebrow="Contact" title="Let's build something" muted="unforgettable.">
+          <SectionHeading title="Let's build something" muted="unforgettable.">
             Have a project in mind or just want to say hi? My inbox is always open — I usually reply within 24 hours.
           </SectionHeading>
 

@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Quote } from "lucide-react";
+import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 
 const items = [
@@ -10,53 +10,60 @@ const items = [
   { name: "Alex Morgan", role: "CTO, Pulse", text: "Rare combination — engineering rigor with the eye of a designer. Our conversion went up 38% after the redesign.", avatar: "AM" },
 ];
 
-const isMobile = () => window.matchMedia("(max-width: 767px)").matches;
-
-// Mobile: a swipeable (scroll-snap) carousel that also advances by itself.
-// md and up: the original 2x2 grid.
+// A swipeable / draggable scroll-snap slider that also advances by itself.
+// Mobile shows ~1 card, desktop shows 2; the dots count "pages", not cards.
 export function Testimonials() {
   const reduce = useReducedMotion();
   const trackRef = useRef(null);
   const paused = useRef(false);
   const resumeTimer = useRef(0);
   const [active, setActive] = useState(0);
+  const [pages, setPages] = useState(items.length);
 
-  const goTo = useCallback((i) => {
+  const metrics = () => {
     const el = trackRef.current;
-    const card = el?.children[i];
-    if (!card) return;
-    el.scrollTo({ left: card.offsetLeft - (el.clientWidth - card.clientWidth) / 2, behavior: "smooth" });
-  }, []);
-
-  // keep the dots in sync with whatever card is centred (swipe or auto)
-  const onScroll = () => {
-    const el = trackRef.current;
-    if (!el) return;
-    const mid = el.scrollLeft + el.clientWidth / 2;
-    let best = 0, dist = Infinity;
-    [...el.children].forEach((c, i) => {
-      const d = Math.abs(c.offsetLeft + c.clientWidth / 2 - mid);
-      if (d < dist) { dist = d; best = i; }
-    });
-    setActive(best);
+    if (!el || el.children.length < 2) return null;
+    const step = el.children[1].offsetLeft - el.children[0].offsetLeft;
+    const max = el.scrollWidth - el.clientWidth;
+    return { el, step, max, count: Math.max(1, Math.round(max / step) + 1) };
   };
 
-  // auto-advance every 4s (mobile only), paused while the user is touching/swiping
+  const goTo = useCallback((p) => {
+    const m = metrics();
+    if (!m) return;
+    m.el.scrollTo({ left: Math.min(Math.max(p * m.step, 0), m.max), behavior: "smooth" });
+  }, []);
+
+  const sync = useCallback(() => {
+    const m = metrics();
+    if (!m) return;
+    setPages(m.count);
+    setActive(Math.min(m.count - 1, Math.max(0, Math.round(m.el.scrollLeft / m.step))));
+  }, []);
+
+  useEffect(() => {
+    sync();
+    window.addEventListener("resize", sync);
+    return () => window.removeEventListener("resize", sync);
+  }, [sync]);
+
+  // auto-advance every 4s, paused while the user is touching / hovering / swiping
   useEffect(() => {
     if (reduce) return;
     const id = setInterval(() => {
-      if (paused.current || !isMobile()) return;
-      goTo((active + 1) % items.length);
+      if (paused.current) return;
+      goTo((active + 1) % pages);
     }, 4000);
     return () => clearInterval(id);
-  }, [active, reduce, goTo]);
+  }, [active, pages, reduce, goTo]);
 
   const hold = () => { paused.current = true; clearTimeout(resumeTimer.current); };
   const release = () => { clearTimeout(resumeTimer.current); resumeTimer.current = setTimeout(() => { paused.current = false; }, 3000); };
+  const go = (p) => { hold(); goTo((p + pages) % pages); release(); };
 
   return (
     <section className="mx-auto max-w-[1280px] px-5 py-16 md:px-8 md:py-28">
-      <SectionHeading eyebrow="Testimonials" title="Loved by" muted="our community" center>
+      <SectionHeading title="Loved by" muted="our community" center>
         Kind words from the people I've built with.
       </SectionHeading>
 
@@ -68,7 +75,7 @@ export function Testimonials() {
       >
         <div
           ref={trackRef}
-          onScroll={onScroll}
+          onScroll={sync}
           onPointerDown={hold}
           onPointerUp={release}
           onPointerCancel={release}
@@ -76,12 +83,12 @@ export function Testimonials() {
           onTouchEnd={release}
           onMouseEnter={hold}
           onMouseLeave={release}
-          className="relative -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0"
+          className="relative -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:gap-5 md:px-0"
         >
           {items.map((t) => (
             <figure
               key={t.name}
-              className="flex w-[85%] shrink-0 snap-center flex-col justify-between rounded-2xl bg-card p-6 md:w-auto md:p-8"
+              className="flex w-[85%] shrink-0 snap-center flex-col justify-between rounded-2xl bg-card p-6 md:w-[calc(50%-0.625rem)] md:snap-start md:p-8"
             >
               <Quote className="h-7 w-7 text-accent" />
               <blockquote className="mt-6 font-display text-lg font-medium leading-snug tracking-tight md:text-2xl">
@@ -98,18 +105,34 @@ export function Testimonials() {
           ))}
         </div>
 
-        {/* dots (mobile) */}
-        <div className="mt-5 flex justify-center gap-2 md:hidden" role="tablist" aria-label="Testimonials">
-          {items.map((t, i) => (
-            <button
-              key={t.name}
-              role="tab"
-              aria-selected={i === active}
-              aria-label={`Show testimonial ${i + 1}`}
-              onClick={() => { goTo(i); hold(); release(); }}
-              className={`h-2 rounded-full transition-all duration-300 ${i === active ? "w-6 bg-accent" : "w-2 bg-border"}`}
-            />
-          ))}
+        {/* arrows + dots */}
+        <div className="mt-6 flex items-center justify-center gap-5">
+          <button
+            onClick={() => go(active - 1)}
+            aria-label="Previous testimonial"
+            className="hidden h-11 w-11 place-items-center rounded-full border transition-colors hover:bg-foreground hover:text-background md:grid"
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </button>
+          <div className="flex gap-2" role="tablist" aria-label="Testimonials">
+            {Array.from({ length: pages }, (_, i) => (
+              <button
+                key={i}
+                role="tab"
+                aria-selected={i === active}
+                aria-label={`Show testimonials page ${i + 1}`}
+                onClick={() => go(i)}
+                className={`h-2 rounded-full transition-all duration-300 ${i === active ? "w-6 bg-accent" : "w-2 bg-border"}`}
+              />
+            ))}
+          </div>
+          <button
+            onClick={() => go(active + 1)}
+            aria-label="Next testimonial"
+            className="hidden h-11 w-11 place-items-center rounded-full border transition-colors hover:bg-foreground hover:text-background md:grid"
+          >
+            <ArrowRight className="h-4 w-4" />
+          </button>
         </div>
       </motion.div>
     </section>

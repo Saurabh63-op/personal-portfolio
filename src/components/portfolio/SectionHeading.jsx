@@ -21,19 +21,11 @@ function Words({ text, className = "", startDelay = 0 }) {
     ));
 }
 
-// "✦ EYEBROW" + two-tone heading (dark first part, muted second part), as on Fluxen.
-export function SectionHeading({ eyebrow, title, muted, center = false, children }) {
+// Two-tone heading (dark first part, muted second part), as on Fluxen.
+export function SectionHeading({ title, muted, center = false, children }) {
   const titleWords = title.split(" ").filter(Boolean).length;
   return (
     <div className={`mb-12 flex flex-col gap-5 md:mb-16 ${center ? "items-center text-center" : ""}`}>
-      <motion.span
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        className="eyebrow"
-      >
-        {eyebrow}
-      </motion.span>
       <h2
         className="max-w-3xl text-[clamp(2rem,4.6vw,3.5rem)] font-medium leading-[1.1]"
         aria-label={muted ? `${title} ${muted}` : title}

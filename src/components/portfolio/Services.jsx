@@ -82,7 +82,7 @@ export function Services() {
   return (
     <section id="services" className="bg-surface py-20 md:py-28">
       <div className="mx-auto max-w-[1280px] px-5 md:px-8">
-        <SectionHeading eyebrow="Services" title="What I deliver" muted="for modern brands">
+        <SectionHeading title="What I deliver" muted="for modern brands">
           Ways I can help bring your product or idea to life.
         </SectionHeading>
 

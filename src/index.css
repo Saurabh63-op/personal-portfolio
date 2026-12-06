@@ -129,17 +129,6 @@ html.dark .hero-bg {
 }
 .btn-outline:hover { background: var(--foreground); color: var(--background); }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.95rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-}
-.eyebrow::before { content: '✦'; font-size: 1.1em; }
-
 .chip {
   display: inline-flex;
   align-items: center;
